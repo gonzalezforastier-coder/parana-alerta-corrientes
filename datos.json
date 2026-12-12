@@ -8,13 +8,13 @@
     "calibracion_m": 0
   },
   "lectura": {
-    "fecha": "2026-12-11",
-    "altura_m": 6.09,
-    "variacion_m": 0.03,
+    "fecha": "2026-12-12",
+    "altura_m": 6.13,
+    "variacion_m": 0.04,
     "fuente": "Prefectura Naval Argentina (lecturas publicadas por el INA, vía Copernicus Argentina)",
     "url": "https://copernicus.com.ar/rio/corrientes"
   },
-  "consultado": "2026-12-11T20:52:58Z",
+  "consultado": "2026-12-12T11:06:19Z",
   "estado": "ok",
   "mensaje": "",
   "historial": [
@@ -345,6 +345,12 @@
     {
       "fecha": "2026-12-11",
       "altura_m": 6.09,
+      "tipo": "publicado",
+      "fuente": "Prefectura Naval Argentina (lecturas publicadas por el INA, vía Copernicus Argentina)"
+    },
+    {
+      "fecha": "2026-12-12",
+      "altura_m": 6.13,
       "tipo": "publicado",
       "fuente": "Prefectura Naval Argentina (lecturas publicadas por el INA, vía Copernicus Argentina)"
     }
