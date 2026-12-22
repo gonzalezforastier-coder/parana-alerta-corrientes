@@ -174,6 +174,7 @@ function iniciarMapa() {
         version: 8, glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
         sources: {
           satellite: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, attribution: 'Esri World Imagery' },
+          calles: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19 },
           terrain: { type: 'raster-dem', tiles: [dem.sharedDemProtocolUrl], tileSize: 256, maxzoom: 15, encoding: 'terrarium' },
           contours: { type: 'vector', tiles: [dem.contourProtocolUrl({ thresholds: { 10: [5, 25], 11: [5, 25], 12: [2, 10], 13: [2, 10], 14: [1, 5], 15: [1, 5], 16: [1, 5], 17: [1, 5] }, overzoom: 1, elevationKey: 'ele', levelKey: 'level', contourLayer: 'contours' })], maxzoom: 17 }
         },
@@ -181,6 +182,7 @@ function iniciarMapa() {
           { id: 'satellite', type: 'raster', source: 'satellite' },
           { id: 'hillshade', type: 'hillshade', source: 'terrain', paint: { 'hillshade-shadow-color': '#102f31', 'hillshade-highlight-color': '#fff1cd', 'hillshade-accent-color': '#5f817b', 'hillshade-exaggeration': .42 } },
           { id: 'contours', type: 'line', source: 'contours', 'source-layer': 'contours', paint: { 'line-color': ['match', ['get', 'level'], 1, '#fff2a8', '#41d6be'], 'line-opacity': .95, 'line-width': ['match', ['get', 'level'], 1, 2, 1] } },
+          { id: 'calles', type: 'raster', source: 'calles' },
           { id: 'contour-labels', type: 'symbol', source: 'contours', 'source-layer': 'contours', filter: ['>', ['get', 'level'], 0], layout: { 'symbol-placement': 'line', 'text-size': 11, 'text-field': ['concat', ['number-format', ['get', 'ele'], { 'max-fraction-digits': 0 }], ' m'], 'text-font': ['Noto Sans Bold'] }, paint: { 'text-color': '#fff', 'text-halo-color': '#07343a', 'text-halo-width': 2 } }
         ],
         terrain: { source: 'terrain', exaggeration: 1.8 }
