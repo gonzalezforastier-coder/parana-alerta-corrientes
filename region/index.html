@@ -19,6 +19,7 @@ summary{font-weight:700;padding:14px;background:#fff;border-radius:14px;cursor:p
 <label><strong>Elegí tu localidad</strong><br><select id="lugar"></select></label>
 <div id="ficha" aria-live="polite"></div>
 <p class="s" id="consulta">Cargando…</p>
+<div id="casa" hidden><p><strong>Tocá tu casa en el mapa</strong> o <button id="aqui" type="button">Usar donde estoy</button></p><div id="respuesta" aria-live="polite"></div></div>
 <div id="mapa" aria-label="Mapa con calles"></div>
 <p class="s" id="nota-mapa"></p>
 <details><summary>Más información</summary>
@@ -31,13 +32,6 @@ summary{font-weight:700;padding:14px;background:#fff;border-radius:14px;cursor:p
 <li>Los niveles de alerta y evacuación son los de referencia de cada puerto, según el <a href="https://alerta.ina.gob.ar/a5/diario/reporte_diario">reporte del INA</a> y las <a href="https://news.agrofy.com.ar/altura-de-los-rios">fichas por puerto de Agrofy</a>.</li>
 <li>La altura es la de la escala del puerto, no la profundidad del agua en tu casa.</li>
 <li>Si un dato no coincide con la fuente, vale la fuente oficial.</li></ul></div>
-<div class="c"><h2>¿Cuánto tiempo tengo?</h2>
-<p>Medí en vertical, desde la superficie del agua hasta tu piso.</p>
-<label>Puerto más cercano<br><select id="puerto"></select></label><br>
-<label>Distancia al piso (cm)<br><input id="dist" type="number" min="1" inputmode="numeric"></label><br>
-<label>Lo que sube por día (cm)<br><input id="ritmo" type="number" min="1" inputmode="numeric"></label>
-<p id="tiempo" aria-live="polite"></p>
-<div class="s">Es distancia dividida por ritmo. La lluvia, el viento o el terreno pueden acortar el plazo. Si el agua está cerca, salí ya.</div></div>
 <div class="c"><h2>De dónde viene el agua</h2>
 <p><strong>Aunque no llueva en tu ciudad, el río puede subir.</strong></p>
 <p>Iguazú y alto Paraná → Itaipú → Yacyretá → Itatí, Paso, Corrientes, Empedrado, Bella Vista, Goya, Esquina.<br>Paraguay y Pilcomayo → Clorinda → Formosa → Bermejo → se suma antes de Corrientes y Resistencia.</p>
@@ -82,19 +76,32 @@ if(p.altura==null){$('ficha').innerHTML=`<div class="c"><strong>Sin lectura disp
 const cls=p.altura>=p.evacuacion?'ev':p.altura>=p.alerta?'al':'';
 const est=cls==='ev'?'Pasó el nivel de EVACUACIÓN':cls==='al'?'En ALERTA':'Por debajo del nivel de alerta';
 const c=cambio(p),t=c==null?(p.anterior==null||p.anterior===p.altura?'':p.altura>p.anterior?'Está subiendo':'Está bajando'):c>0?`Subió ${c} cm en un día`:c<0?`Bajó ${-c} cm en un día`:'Sin cambios en el día';
-$('ficha').innerHTML=`<div class="c ${cls}"><h2>${p.nombre}, río ${p.rio}</h2><b>${f(p.altura)} m</b><div><strong>${est}</strong></div><div>${t}</div><div class="s">Lectura del ${dia(p.fecha)} · <a href="${inaURL(p)}">Comprobar en el INA</a></div></div>`}
+$('ficha').innerHTML=`<div class="c ${cls}"><h2>${p.nombre}, río ${p.rio}</h2><b>${f(p.altura)} m</b><div><strong>${est}</strong></div><div>${t}</div><p><strong>${cls==='ev'?'Si vivís cerca del río o en zona baja: poné tus cosas en alto ya, tené a mano documentos y remedios, y llamá al 103 para salir.':cls==='al'?'Si vivís en zona baja: andá preparando documentos, remedios y lo que quieras salvar.':'Seguí las mediciones oficiales.'}</strong></p><div class="s">Lectura del ${dia(p.fecha)} · <a href="${inaURL(p)}">Comprobar en el INA</a></div></div>`}
 dibujar(p,mover)}
 function dibujar(p,mover){const c=donde[p.slug];
+$('casa').hidden=!(p.slug==='corrientes'&&p.altura!=null);if(mover){$('respuesta').textContent='';if(marca){marca.remove();marca=null}}
 $('nota-mapa').textContent=p.slug==='corrientes'?'Celeste: terreno que está por debajo de la altura actual del río, según un modelo aproximado. No quiere decir que esté inundado.':'El mapa muestra las calles. No marca hasta dónde llega el agua.';
 if(!window.maplibregl){$('mapa').textContent='No se pudo cargar el mapa.';return}
 if(!mapa){const esri=n=>({type:'raster',tiles:[`https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`],tileSize:256,maxzoom:18,attribution:'Esri'});
 protocolo();mapa=new maplibregl.Map({container:'mapa',center:c,zoom:14,cooperativeGestures:true,style:{version:8,sources:{foto:esri('World_Imagery'),calles:esri('Reference/World_Transportation'),nombres:esri('Reference/World_Boundaries_and_Places')},layers:['foto','calles','nombres'].map(i=>({id:i,type:'raster',source:i}))}});
-mapa.addControl(new maplibregl.NavigationControl({showCompass:false}));mapa.on('load',()=>{listo=true;agua()})}
+mapa.addControl(new maplibregl.NavigationControl({showCompass:false}));mapa.on('click',e=>medir(e.lngLat.lng,e.lngLat.lat));mapa.on('load',()=>{listo=true;agua()})}
 else{if(mover)mapa.jumpTo({center:c,zoom:14});agua()}}
 let cotaPuesta=null;
 function agua(){if(!listo)return;const p=datos.puertos.find(x=>x.slug===$('lugar').value),cota=p.slug==='corrientes'&&p.altura!=null?(CERO_CORRIENTES+p.altura).toFixed(2):null;
 if(cota===cotaPuesta)return;cotaPuesta=cota;if(mapa.getLayer('agua')){mapa.removeLayer('agua');mapa.removeSource('agua')}
 if(cota){mapa.addSource('agua',{type:'raster',tiles:['wl://{z}/{x}/{y}?l='+cota],tileSize:256,maxzoom:14});mapa.addLayer({id:'agua',type:'raster',source:'agua',paint:{'raster-opacity':.55}},'calles')}}
+let marca=null;const teselas={};
+function tesela(x,y){return teselas[x+'/'+y]||(teselas[x+'/'+y]=fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/${x}/${y}.png`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap).then(img=>{const cx=new OffscreenCanvas(256,256).getContext('2d');cx.drawImage(img,0,0);return cx.getImageData(0,0,256,256).data}).catch(e=>{delete teselas[x+'/'+y];throw e}))}
+async function medir(lng,lat){const p=datos.puertos.find(x=>x.slug===$('lugar').value);if(p.slug!=='corrientes'||p.altura==null)return;
+if(marca)marca.remove();marca=new maplibregl.Marker({color:'#b3261e'}).setLngLat([lng,lat]).addTo(mapa);
+const r=$('respuesta');r.textContent='Midiendo…';
+const n=256*2**14,la=lat*Math.PI/180,X=(lng+180)/360*n,Y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n,mpp=40075016.7*Math.cos(la)/n,R=Math.ceil(2000/mpp),cota=CERO_CORRIENTES+p.altura;
+try{const t={},pedidos=[];for(let x=Math.floor((X-R)/256);x<=Math.floor((X+R)/256);x++)for(let y=Math.floor((Y-R)/256);y<=Math.floor((Y+R)/256);y++)pedidos.push(tesela(x,y).then(d=>t[x+'/'+y]=d));await Promise.all(pedidos);
+const bajo=(px,py)=>{const d=t[Math.floor(px/256)+'/'+Math.floor(py/256)],i=((py%256)*256+(px%256))*4;return d[i]*256+d[i+1]+d[i+2]/256-32768<=cota};
+let min=Infinity;const x0=Math.floor(X),y0=Math.floor(Y);for(let dx=-R;dx<=R;dx++)for(let dy=-R;dy<=R;dy++){const q=Math.hypot(dx,dy);if(q<min&&q<=R&&bajo(x0+dx,y0+dy))min=q}
+const m=min*mpp,pie='<br>Es una medida aproximada, en línea recta. El agua puede estar más cerca o llegar por calles y desagües. Seguí las mediciones oficiales y ante la duda llamá al 103.';
+r.innerHTML=m<50?`<p class="c ev"><strong>Ese punto está en zona baja, al nivel del río o por debajo. Preparate ya.</strong>${pie}</p>`:m<=2000?`<p class="c al"><strong>Desde ese punto, el río o una zona baja está a no más de ${Math.max(50,Math.floor(m/50)*50)} metros.</strong>${pie}</p>`:`<p class="c al"><strong>El mapa no muestra zona baja a menos de 2 km. Eso no asegura que no llegue el agua.</strong>${pie}</p>`}
+catch(e){r.textContent='No se pudo medir. Probá de nuevo o llamá al 103.'}}
 function protocolo(){maplibregl.addProtocol('wl',async q=>{const[,z,x,y,l]=q.url.match(/^wl:\/\/(\d+)\/(\d+)\/(\d+)\?l=(-?[\d.]+)/);
 const r=await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`),img=await createImageBitmap(await r.blob());
 const cv=new OffscreenCanvas(256,256),cx=cv.getContext('2d');cx.drawImage(img,0,0);const im=cx.getImageData(0,0,256,256),d=im.data;
@@ -117,11 +124,10 @@ let puertos=[];
 const sitios={iguazu:[-25.50,-51.45],altoparana:[-23.77,-53.32],paraguay:[-23.40,-57.43],pilcomayo:[-22.35,-60.04],ituzaingo:[-27.59,-56.69],itati:[-27.27,-58.24],'paso-de-la-patria':[-27.32,-58.57],corrientes:[-27.47,-58.83],empedrado:[-27.95,-58.81],posadas:[-27.37,-55.90],clorinda:[-25.28,-57.72],formosa:[-26.18,-58.17],goya:[-29.14,-59.26]};
 const nombres={iguazu:'Cuenca del Iguazú (Brasil)',altoparana:'Alto Paraná (Brasil)',paraguay:'Paraguay medio (Concepción)',pilcomayo:'Pilcomayo (Chaco paraguayo)',ituzaingo:'Ituzaingó',itati:'Itatí','paso-de-la-patria':'Paso de la Patria',corrientes:'Corrientes',empedrado:'Empedrado',posadas:'Posadas',clorinda:'Clorinda',formosa:'Formosa capital',goya:'Goya'};
 function cambio(p){const h=Object.entries(p.historial||{}).sort();if(h.length<2)return null;const[a,b]=h.slice(-2);const dias=(Date.parse(b[0])-Date.parse(a[0]))/864e5;return dias===1?Math.round((b[1]-a[1])*100):null}
-function calcular(){const d=+$('dist').value,r=+$('ritmo').value;if(!(d>0&&r>0)){$('tiempo').textContent='Completá los dos números.';return}const h=d/r*24;$('tiempo').innerHTML=`<strong>${d} cm ÷ ${r} cm por día = ${(d/r).toFixed(1).replace('.',',')} días (unas ${Math.round(h)} horas)</strong>`}
-function elegir(){const p=puertos.find(x=>x.slug===$('puerto').value),c=p&&cambio(p);$('ritmo').value=c>0?c:'';calcular()}
-function preparar(d){puertos=d.puertos.filter(p=>p.altura!=null);const sel=$('puerto'),v=sel.value||'paso-de-la-patria';sel.innerHTML=puertos.map(p=>`<option value="${p.slug}">${p.nombre}</option>`).join('');sel.value=v;if(!$('ritmo').value)elegir();
+function preparar(d){puertos=d.puertos.filter(p=>p.altura!=null);
 const i=puertos.find(p=>p.slug==='ituzaingo'),c=i&&cambio(i);$('salto').innerHTML=c>=30?`<div class="c ev"><strong>Ituzaingó subió ${c} cm en un día.</strong> Aguas abajo, preparen la mudanza ya.</div>`:''}
-$('lugar').onchange=()=>{try{localStorage.setItem('lugar',$('lugar').value)}catch(e){}ver(true);$('puerto').value=$('lugar').value;elegir()};$('prov').onchange=()=>datos&&pintar();$('puerto').onchange=elegir;$('dist').oninput=calcular;$('ritmo').oninput=calcular;
+$('aqui').onclick=()=>{$('respuesta').textContent='Buscando tu ubicación…';navigator.geolocation.getCurrentPosition(g=>{const{longitude:x,latitude:y}=g.coords;if(x<-58.95||x>-58.65||y<-27.60||y>-27.35){$('respuesta').textContent='No estás dentro de Corrientes capital.';return}mapa.jumpTo({center:[x,y],zoom:15});medir(x,y)},()=>{$('respuesta').textContent='No se pudo obtener tu ubicación. Tocá tu casa en el mapa.'},{enableHighAccuracy:true})};
+$('lugar').onchange=()=>{try{localStorage.setItem('lugar',$('lugar').value)}catch(e){}ver(true);};$('prov').onchange=()=>datos&&pintar();
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('pedido').value);$('copiar').textContent='Copiado'}catch(e){$('pedido').select()}};
 async function lluvia(){try{const ids=Object.keys(sitios),u='https://api.open-meteo.com/v1/forecast?latitude='+ids.map(k=>sitios[k][0])+'&longitude='+ids.map(k=>sitios[k][1])+'&daily=precipitation_sum&forecast_days=7&timezone=America%2FArgentina%2FBuenos_Aires';const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
 $('lluvia').innerHTML=j.map((x,n)=>`<p><strong>${nombres[ids[n]]}</strong><br>${x.daily.time.map((f,m)=>dia(f)+': '+Math.round(x.daily.precipitation_sum[m])+' mm').join(' · ')}</p>`).join('')}catch(e){$('lluvia').textContent='No se pudo consultar el pronóstico. Mirá las alertas del SMN.'}}
