@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-22T01:40:00Z",
+  "consultado": "2026-12-22T01:42:00Z",
   "puertos": [
     {
       "slug": "posadas",
@@ -26,9 +26,9 @@
       "nombre": "Itatí",
       "alerta": 6.8,
       "evacuacion": 7.5,
-      "altura": 8.93,
+      "altura": 8.97,
       "fecha": "2026-12-21",
-      "anterior": null,
+      "anterior": 8.93,
       "error": false
     },
     {
@@ -56,9 +56,9 @@
       "nombre": "Barranqueras (Resistencia)",
       "alerta": 6.0,
       "evacuacion": 6.5,
-      "altura": 7.81,
+      "altura": 7.82,
       "fecha": "2026-12-21",
-      "anterior": null,
+      "anterior": 7.81,
       "error": false
     },
     {
