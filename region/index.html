@@ -25,7 +25,7 @@ input,select,textarea,button{font:inherit;padding:8px;margin:4px 0;box-sizing:bo
 <p>Iguazú y alto Paraná → Itaipú → Yacyretá → Itatí, Paso, Corrientes, Empedrado.<br>Paraguay y Pilcomayo → Formosa → se suma antes de Corrientes y Resistencia.</p>
 <p>Informe del INA del 21/12: Itaipú largaba 29.800 m³/s; Puerto Pilcomayo 8,83 m y Formosa 9,06 m.</p>
 <div class="s">De Itaipú a Corrientes la onda tarda de 5 a 7 días (Defensa Civil). Datos fechados, no se actualizan solos.</div></div>
-<div class="c"><h2>Lluvia prevista en las cuencas y acá, 5 días</h2><div id="lluvia">Cargando…</div>
+<div class="c"><h2>Lluvia prevista en las cuencas y acá, 7 días</h2><div id="lluvia">Cargando…</div>
 <div class="s">Cada línea es un punto de muestra, no el total de la cuenca.</div>
 <div class="s">Modelo de <a href="https://open-meteo.com/">Open-Meteo</a>. Alertas y satélite oficiales: <a href="https://www.smn.gob.ar/alertas">alertas del SMN</a> · <a href="https://www.smn.gob.ar/satelite">satélite del SMN</a>.</div></div>
 <div class="c"><h2>Represa Yacyretá</h2>Caudal informado el 21/12/2026: alrededor de <strong>39.000 m³/s</strong> (promedio normal citado: 14.000).
@@ -66,7 +66,7 @@ function preparar(d){puertos=d.puertos;const sel=$('puerto'),v=sel.value||'paso-
 const i=puertos.find(p=>p.slug==='ituzaingo'),c=i&&cambio(i);$('salto').innerHTML=c>=30?`<div class="c ev"><strong>Ituzaingó subió ${c} cm en un día.</strong> Aguas abajo, preparen la mudanza ya.</div>`:''}
 $('puerto').onchange=elegir;$('dist').oninput=calcular;$('ritmo').oninput=calcular;
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('pedido').value);$('copiar').textContent='Copiado'}catch(e){$('pedido').select()}};
-async function lluvia(){try{const ids=Object.keys(sitios),u='https://api.open-meteo.com/v1/forecast?latitude='+ids.map(k=>sitios[k][0])+'&longitude='+ids.map(k=>sitios[k][1])+'&daily=precipitation_sum&forecast_days=5&timezone=America%2FArgentina%2FBuenos_Aires';const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
+async function lluvia(){try{const ids=Object.keys(sitios),u='https://api.open-meteo.com/v1/forecast?latitude='+ids.map(k=>sitios[k][0])+'&longitude='+ids.map(k=>sitios[k][1])+'&daily=precipitation_sum&forecast_days=7&timezone=America%2FArgentina%2FBuenos_Aires';const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
 $('lluvia').innerHTML=j.map((x,n)=>`<p><strong>${nombres[ids[n]]}</strong><br>${x.daily.time.map((f,m)=>dia(f)+': '+Math.round(x.daily.precipitation_sum[m])+' mm').join(' · ')}</p>`).join('')}catch(e){$('lluvia').textContent='No se pudo consultar el pronóstico. Mirá las alertas del SMN.'}}
 lluvia();
 cargar();setInterval(cargar,300000);
