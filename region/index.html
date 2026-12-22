@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Río Paraná: Posadas a Empedrado</title>
+<style>
+body{margin:0;background:#f4f0e6;color:#07343a;font:17px/1.45 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0}a{color:#07343a}.c{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-left:10px solid #7a9a8f}
+.c.al{border-color:#d9911b}.c.ev{border-color:#b3261e}.c b{font-size:2rem}.c h2{margin:0;font-size:1.1rem}.s{font-size:.85rem;color:#555}
+.tel a{display:inline-block;background:#fff;border-radius:10px;padding:8px 12px;margin:4px 4px 4px 0;font-weight:700}
+</style></head><body><main>
+<h1>Río Paraná: de Posadas a Empedrado</h1>
+<p class="tel"><a href="tel:103">103 Defensa Civil</a><a href="tel:106">106 Prefectura</a><a href="tel:911">911 Emergencias</a></p>
+<p class="s" id="consulta">Cargando…</p>
+<div id="lista"></div>
+<div class="c"><h2>Represa Yacyretá</h2>Caudal informado el 21/12/2026: alrededor de <strong>39.000 m³/s</strong> (promedio normal citado: 14.000).
+<div class="s">Dato fechado, no se actualiza solo. Lo que sale de la represa llega aguas abajo con demora. Informes: <a href="https://www.eby.gov.py/">Entidad Binacional Yacyretá</a> y <a href="https://alerta.ina.gob.ar/a5/diario/reporte_diario">pronóstico del INA</a>.</div></div>
+<p class="s"><strong>Aviso.</strong> No es un organismo oficial ni un servicio de alerta. Lecturas de Prefectura Naval Argentina tomadas de <a href="https://copernicus.com.ar/rio/parana">Copernicus Argentina</a>; pueden tener demoras o errores. Ante una crecida, seguí las indicaciones de Defensa Civil y Prefectura.</p>
+<p><a href="../">Mapa de cotas de Corrientes capital</a> · <a href="https://gonzalezforastier-coder.github.io/parana-alerta-paso/">Paso de la Patria</a></p>
+</main><script>
+const f=n=>n.toFixed(2).replace('.',',');
+const dia=s=>s.slice(8,10)+'/'+s.slice(5,7);
+async function cargar(){
+  let d;
+  try{const r=await fetch('https://raw.githubusercontent.com/gonzalezforastier-coder/parana-alerta-corrientes/main/region/datos.json?t='+Date.now(),{cache:'no-store'});d=await r.json()}
+  catch(e){try{d=await (await fetch('datos.json?t='+Date.now())).json()}catch(x){document.getElementById('consulta').textContent='No se pudieron cargar los datos.';return}}
+  document.getElementById('consulta').textContent='Última consulta: '+new Date(d.consultado).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',dateStyle:'short',timeStyle:'short'});
+  document.getElementById('lista').innerHTML=d.puertos.map(p=>{
+    const cls=p.altura>=p.evacuacion?'ev':p.altura>=p.alerta?'al':'';
+    const est=cls==='ev'?'EN EVACUACIÓN: '+f(p.altura-p.evacuacion)+' m por encima':cls==='al'?'EN ALERTA: faltan '+f(p.evacuacion-p.altura)+' m para evacuación':'Faltan '+f(p.alerta-p.altura)+' m para la alerta';
+    const t=p.anterior==null?'':p.altura>p.anterior?' ↑':' ↓';
+    return `<div class="c ${cls}"><h2>${p.nombre}</h2><b>${f(p.altura)} m${t}</b><div><strong>${est}</strong></div><div class="s">Lectura del ${dia(p.fecha)} · alerta ${f(p.alerta)} m · evacuación ${f(p.evacuacion)} m${p.error?' · no se pudo actualizar':''}</div></div>`}).join('');
+}
+cargar();setInterval(cargar,300000);
+</script></body></html>

@@ -75,7 +75,7 @@ function avisos() {
   }
   const hs = (Date.now() - Date.parse(d.consultado)) / 3600000;
   if (hs > LIMITE_CONSULTA_HS) {
-    msgs.push('Esta página no pudo consultar la fuente oficial desde hace ' + Math.floor(hs) + ' horas.');
+    msgs.push('La última consulta a la fuente fue hace ' + Math.floor(hs) + ' horas.');
   }
   if (d.estado && d.estado !== 'ok') {
     clase = 'error';

@@ -1,0 +1,75 @@
+{
+  "consultado": "2026-12-22T01:40:00Z",
+  "puertos": [
+    {
+      "slug": "posadas",
+      "nombre": "Posadas (Misiones)",
+      "alerta": 11.0,
+      "evacuacion": 12.0,
+      "altura": 9.81,
+      "fecha": "2026-12-21",
+      "anterior": null,
+      "error": false
+    },
+    {
+      "slug": "ituzaingo",
+      "nombre": "Ituzaingó",
+      "alerta": 3.5,
+      "evacuacion": 4.0,
+      "altura": 4.97,
+      "fecha": "2026-12-21",
+      "anterior": null,
+      "error": false
+    },
+    {
+      "slug": "itati",
+      "nombre": "Itatí",
+      "alerta": 6.8,
+      "evacuacion": 7.5,
+      "altura": 8.93,
+      "fecha": "2026-12-21",
+      "anterior": null,
+      "error": false
+    },
+    {
+      "slug": "paso-de-la-patria",
+      "nombre": "Paso de la Patria",
+      "alerta": 6.5,
+      "evacuacion": 7.0,
+      "altura": 8.61,
+      "fecha": "2026-12-21",
+      "anterior": null,
+      "error": false
+    },
+    {
+      "slug": "corrientes",
+      "nombre": "Corrientes capital",
+      "alerta": 6.5,
+      "evacuacion": 7.0,
+      "altura": 8.07,
+      "fecha": "2026-12-21",
+      "anterior": null,
+      "error": false
+    },
+    {
+      "slug": "barranqueras",
+      "nombre": "Barranqueras (Resistencia)",
+      "alerta": 6.0,
+      "evacuacion": 6.5,
+      "altura": 7.81,
+      "fecha": "2026-12-21",
+      "anterior": null,
+      "error": false
+    },
+    {
+      "slug": "empedrado",
+      "nombre": "Empedrado",
+      "alerta": 6.5,
+      "evacuacion": 7.0,
+      "altura": 6.5,
+      "fecha": "2026-12-21",
+      "anterior": null,
+      "error": false
+    }
+  ]
+}
