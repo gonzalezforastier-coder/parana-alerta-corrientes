@@ -27,8 +27,8 @@ summary{font-weight:700;padding:14px;background:#fff;border-radius:14px;cursor:p
 <div id="lista"></div>
 <div class="c"><h2>Cómo comprobar cada dato</h2><ul>
 <li>Cada puerto tiene un enlace «Comprobar en el INA»: muestra día por día el registro oficial (fecha y altura en metros; la hora figura en horario UTC).</li>
-<li>Formosa, Clorinda, Bermejo, Puerto Iguazú, Libertador, Eldorado, Bella Vista, Goya y Esquina se toman directamente del INA (lectura de las 0 h).</li>
-<li>Los demás se toman de Copernicus Argentina, que publica lecturas de Prefectura. Pueden ser de otra hora y por eso diferir unos centímetros del INA.</li>
+<li>Las alturas se toman primero de la <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">tabla oficial de Prefectura Naval</a>, con la hora de cada lectura.</li>
+<li>Si Prefectura no responde, se usan como respaldo el INA o Copernicus Argentina. Pueden ser de otra hora y diferir unos centímetros.</li>
 <li>Los niveles de alerta y evacuación son los de referencia de cada puerto, según el <a href="https://alerta.ina.gob.ar/a5/diario/reporte_diario">reporte del INA</a> y las <a href="https://news.agrofy.com.ar/altura-de-los-rios">fichas por puerto de Agrofy</a>.</li>
 <li>La altura es la de la escala del puerto, no la profundidad del agua en tu casa.</li>
 <li>Si un dato no coincide con la fuente, vale la fuente oficial.</li></ul></div>
@@ -77,7 +77,7 @@ async function envivo(d){
     const u=(await r.text()).trim().split('\n').map(l=>l.split(',')).filter(c=>c.length>2&&c[0].startsWith('20')).pop();if(!u)return 0;
     const fecha=u[0].slice(0,10),altura=+u[2];
     if(!(fecha>p.fecha)||!isFinite(altura)||Math.abs(altura-p.altura)>(Date.parse(fecha)-Date.parse(p.fecha))/864e5)return 0;
-    p.anterior=p.altura;p.altura=altura;p.fecha=fecha;(p.historial=p.historial||{})[fecha]=altura;return 1
+    p.anterior=p.altura;p.altura=altura;p.fecha=fecha;delete p.hora;delete p.fuente;(p.historial=p.historial||{})[fecha]=altura;return 1
   }catch(e){return 0}}));
   if(datos===d&&cambios.some(x=>x)){preparar(d);pintar();lugares()}
 }
@@ -149,7 +149,7 @@ function pintar(){
     const est=cls==='ev'?'EN EVACUACIÓN: '+f(p.altura-p.evacuacion)+' m por encima':cls==='al'?'EN ALERTA: faltan '+f(p.evacuacion-p.altura)+' m para evacuación':'Faltan '+f(p.alerta-p.altura)+' m para la alerta';
     const t=p.anterior==null||p.altura===p.anterior?'':p.altura>p.anterior?' ↑':' ↓';
     const c=cambio(p),v=c==null?'':` · ${c>0?'+':''}${c} cm en el día`;
-    return titulo+`<div class="c ${cls}"><h2>${p.nombre} <span class="s">río ${p.rio}</span></h2><b>${f(p.altura)} m${t}</b><div><strong>${est}</strong></div><div class="s">Lectura del ${dia(p.fecha)}${v} · alerta ${f(p.alerta)} m · evacuación ${f(p.evacuacion)} m${p.error?' · no se pudo actualizar':''} · <a href="${inaURL(p)}">Comprobar en el INA</a></div></div>`}).join('');
+    return titulo+`<div class="c ${cls}"><h2>${p.nombre} <span class="s">río ${p.rio}</span></h2><b>${f(p.altura)} m${t}</b><div><strong>${est}</strong></div><div class="s">Lectura del ${dia(p.fecha)}${p.hora?' a las '+p.hora+' (Prefectura)':''}${v} · alerta ${f(p.alerta)} m · evacuación ${f(p.evacuacion)} m${p.error?' · no se pudo actualizar':''} · <a href="${inaURL(p)}">Comprobar en el INA</a></div></div>`}).join('');
 }
 const $=id=>document.getElementById(id);
 let puertos=[];

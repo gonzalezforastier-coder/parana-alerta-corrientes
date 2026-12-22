@@ -6,10 +6,21 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from actualizar import a_texto, descargar, leer_copernicus
+from region_pna import leer_prefectura
 
 ARCHIVO = Path(__file__).resolve().parent.parent / "region" / "datos.json"
 
 API = "https://alerta.ina.gob.ar/a5/obs/puntual/series/{}/observaciones?timestart={}&timeend={}&format=csvless&no_id=true"
+
+
+NOMBRES = {
+    "puerto-iguazu": ("IGUAZU", "IGUAZU"), "libertador": ("LIBERTADOR", "PARANA"), "eldorado": ("ELDORADO", "PARANA"),
+    "posadas": ("POSADAS", "PARANA"), "puerto-pilcomayo": ("PILCOMAYO", "PARAGUAY"), "puerto-formosa": ("FORMOSA", "PARAGUAY"),
+    "bermejo": ("BERMEJO", "PARAGUAY"), "barranqueras": ("BARRANQUERAS", "PARANA"), "ituzaingo": ("ITUZAINGO", "PARANA"),
+    "itati": ("ITATI", "PARANA"), "paso-de-la-patria": ("PASO DE LA PATRIA", "PARANA"), "corrientes": ("CORRIENTES", "PARANA"),
+    "empedrado": ("EMPEDRADO", "PARANA"), "bella-vista": ("BELLA VISTA", "PARANA"), "goya": ("GOYA", "PARANA"),
+    "esquina": ("ESQUINA", "PARANA"),
+}
 
 
 def leer_ina(serie):
@@ -27,8 +38,31 @@ def leer_ina(serie):
 
 
 d = json.loads(ARCHIVO.read_text(encoding="utf-8"))
+try:
+    pna = leer_prefectura()
+except Exception as e:  # noqa: BLE001
+    pna = {}
+    print("[aviso] sin Prefectura, se usan las fuentes de respaldo:", e, file=sys.stderr)
+
 for p in d["puertos"]:
     try:
+        # 1.º Prefectura Naval; si falta o el dato es dudoso, se sigue con el INA / Copernicus.
+        r = pna.get(NOMBRES.get(p["slug"]))
+        if r:
+            altura, fecha, hora = r
+            dias = (date.fromisoformat(fecha) - date.fromisoformat(p["fecha"])).days
+            if dias >= 0 and abs(altura - p["altura"]) <= 1.0 * max(dias, 1):
+                h = p.setdefault("historial", {})
+                h[fecha] = altura
+                h = dict(sorted(h.items())[-10:])
+                fechas = list(h)
+                p.update(altura=altura, fecha=fecha, hora=hora, fuente="Prefectura Naval", historial=h, error=False,
+                         anterior=h[fechas[-2]] if len(fechas) > 1 else None)
+                print("[ok]", p["slug"], altura, fecha, hora, "Prefectura")
+                continue
+            print("[aviso] lectura de Prefectura dudosa o vieja:", p["slug"], r, file=sys.stderr)
+        p.pop("hora", None)
+        p.pop("fuente", None)
         if p.get("origen") == "ina":
             h = leer_ina(p["serie"])
             fechas = list(h)

@@ -19,6 +19,11 @@ from pathlib import Path
 ARCHIVO = Path(__file__).resolve().parent.parent / "datos.json"
 FUENTES = [
     {
+        "tipo": "prefectura",
+        "nombre": "Prefectura Naval Argentina",
+        "url": "https://contenidosweb.prefecturanaval.gob.ar/alturas/",
+    },
+    {
         "tipo": "rioparana",
         "nombre": "Prefectura Naval Argentina (vía rioparana.com.ar)",
         "url": "https://rioparana.com.ar/rio/corrientes",
@@ -112,8 +117,15 @@ def main():
     encontrados = []
     for prioridad, f in enumerate(FUENTES):
         try:
-            texto = a_texto(descargar(f["url"]))
-            if f["tipo"] == "ina":
+            if f["tipo"] == "prefectura":
+                from region_pna import leer_prefectura
+                altura, fecha, _ = leer_prefectura()[("CORRIENTES", "PARANA")]
+                variacion = None
+            else:
+                texto = a_texto(descargar(f["url"]))
+            if f["tipo"] == "prefectura":
+                pass
+            elif f["tipo"] == "ina":
                 altura, fecha, variacion = leer(texto, E["alerta_m"], E["evacuacion_m"])
             elif f["tipo"] == "rioparana":
                 altura, fecha, variacion = leer_rioparana(texto)
