@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"  # cada 15 minutos; GitHub puede demorar o saltear ejecuciones
   workflow_dispatch: {}       # también se puede correr a mano desde la pestaña Actions
+  push:
+    paths: ["region/prefectura.html"]   # llegó una tabla nueva de Prefectura
 
 permissions:
   contents: write
@@ -35,5 +37,6 @@ jobs:
             echo "Sin cambios."
           else
             git commit -m "Actualizar lectura del río ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git pull --rebase
             git push
           fi
