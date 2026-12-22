@@ -68,7 +68,7 @@ async function cargar(){
 }
 let datos=null;
 const donde={'puerto-iguazu':[-54.578,-25.598],libertador:[-54.592,-25.921],eldorado:[-54.640,-26.405],posadas:[-55.893,-27.365],'puerto-pilcomayo':[-57.718,-25.287],'puerto-formosa':[-58.175,-26.185],bermejo:[-58.505,-26.930],barranqueras:[-58.935,-27.485],ituzaingo:[-56.690,-27.587],itati:[-58.244,-27.268],'paso-de-la-patria':[-58.575,-27.315],corrientes:[-58.832,-27.468],empedrado:[-58.806,-27.952],'bella-vista':[-59.046,-28.508],goya:[-59.263,-29.142],esquina:[-59.530,-30.015]};
-const CERO_CORRIENTES=41.42;
+const CERO={corrientes:42.39,empedrado:39.68};
 let mapa=null,listo=false;
 function lugares(){const sel=$('lugar');if(!sel.options.length){sel.innerHTML=datos.puertos.map(p=>`<option value="${p.slug}">${p.nombre} (${p.prov})</option>`).join('');let g;try{g=localStorage.getItem('lugar')}catch(e){}const q=new URLSearchParams(location.search).get('lugar');sel.value=[q,g,'corrientes'].find(v=>v&&donde[v]);ver(true)}else ver(false)}
 function ver(mover){const p=datos.puertos.find(x=>x.slug===$('lugar').value);
@@ -79,23 +79,23 @@ const c=cambio(p),t=c==null?(p.anterior==null||p.anterior===p.altura?'':p.altura
 $('ficha').innerHTML=`<div class="c ${cls}"><h2>${p.nombre}, río ${p.rio}</h2><b>${f(p.altura)} m</b><div><strong>${est}</strong></div><div>${t}</div><p><strong>${cls==='ev'?'Si vivís cerca del río o en zona baja: poné tus cosas en alto ya, tené a mano documentos y remedios, y llamá al 103 para salir.':cls==='al'?'Si vivís en zona baja: andá preparando documentos, remedios y lo que quieras salvar.':'Seguí las mediciones oficiales.'}</strong></p><div class="s">Lectura del ${dia(p.fecha)} · <a href="${inaURL(p)}">Comprobar en el INA</a></div></div>`}
 dibujar(p,mover)}
 function dibujar(p,mover){const c=donde[p.slug];
-$('casa').hidden=!(p.slug==='corrientes'&&p.altura!=null);if(mover){$('respuesta').textContent='';if(marca){marca.remove();marca=null}}
-$('nota-mapa').textContent=p.slug==='corrientes'?'Celeste: terreno que está por debajo de la altura actual del río, según un modelo aproximado. No quiere decir que esté inundado.':'El mapa muestra las calles. No marca hasta dónde llega el agua.';
+$('casa').hidden=!(CERO[p.slug]&&p.altura!=null);if(mover){$('respuesta').textContent='';if(marca){marca.remove();marca=null}}
+$('nota-mapa').innerHTML=CERO[p.slug]?'<strong>Celeste: hasta dónde podría llegar el agua con la altura de hoy.</strong> Es un cálculo aproximado, con errores de algunos metros de cota: el agua puede llegar más lejos. Lo que no está celeste no está asegurado.':'<strong>En esta localidad el mapa todavía no marca el agua:</strong> falta el dato oficial de la escala. No quiere decir que no llegue.';
 if(!window.maplibregl){$('mapa').textContent='No se pudo cargar el mapa.';return}
 if(!mapa){const esri=n=>({type:'raster',tiles:[`https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`],tileSize:256,maxzoom:18,attribution:'Esri'});
-protocolo();mapa=new maplibregl.Map({container:'mapa',center:c,zoom:14,cooperativeGestures:true,style:{version:8,sources:{foto:esri('World_Imagery'),calles:esri('Reference/World_Transportation'),nombres:esri('Reference/World_Boundaries_and_Places')},layers:['foto','calles','nombres'].map(i=>({id:i,type:'raster',source:i}))}});
+protocolo();mapa=new maplibregl.Map({container:'mapa',center:c,zoom:14,style:{version:8,sources:{foto:esri('World_Imagery'),calles:esri('Reference/World_Transportation'),nombres:esri('Reference/World_Boundaries_and_Places')},layers:['foto','calles','nombres'].map(i=>({id:i,type:'raster',source:i}))}});
 mapa.addControl(new maplibregl.NavigationControl({showCompass:false}));mapa.on('click',e=>medir(e.lngLat.lng,e.lngLat.lat));mapa.on('load',()=>{listo=true;agua()})}
 else{if(mover)mapa.jumpTo({center:c,zoom:14});agua()}}
 let cotaPuesta=null;
-function agua(){if(!listo)return;const p=datos.puertos.find(x=>x.slug===$('lugar').value),cota=p.slug==='corrientes'&&p.altura!=null?(CERO_CORRIENTES+p.altura).toFixed(2):null;
+function agua(){if(!listo)return;const p=datos.puertos.find(x=>x.slug===$('lugar').value),cota=CERO[p.slug]&&p.altura!=null?(CERO[p.slug]+p.altura).toFixed(2):null;
 if(cota===cotaPuesta)return;cotaPuesta=cota;if(mapa.getLayer('agua')){mapa.removeLayer('agua');mapa.removeSource('agua')}
-if(cota){mapa.addSource('agua',{type:'raster',tiles:['wl://{z}/{x}/{y}?l='+cota],tileSize:256,maxzoom:14});mapa.addLayer({id:'agua',type:'raster',source:'agua',paint:{'raster-opacity':.55}},'calles')}}
+if(cota){mapa.addSource('agua',{type:'raster',tiles:['wl://{z}/{x}/{y}?l='+cota],tileSize:256,maxzoom:14});mapa.addLayer({id:'agua',type:'raster',source:'agua',paint:{'raster-opacity':.65}},'calles')}}
 let marca=null;const teselas={};
 function tesela(x,y){return teselas[x+'/'+y]||(teselas[x+'/'+y]=fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/${x}/${y}.png`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap).then(img=>{const cx=new OffscreenCanvas(256,256).getContext('2d');cx.drawImage(img,0,0);return cx.getImageData(0,0,256,256).data}).catch(e=>{delete teselas[x+'/'+y];throw e}))}
-async function medir(lng,lat){const p=datos.puertos.find(x=>x.slug===$('lugar').value);if(p.slug!=='corrientes'||p.altura==null)return;
+async function medir(lng,lat){const p=datos.puertos.find(x=>x.slug===$('lugar').value);if(!CERO[p.slug]||p.altura==null)return;
 if(marca)marca.remove();marca=new maplibregl.Marker({color:'#b3261e'}).setLngLat([lng,lat]).addTo(mapa);
 const r=$('respuesta');r.textContent='Midiendo…';
-const n=256*2**14,la=lat*Math.PI/180,X=(lng+180)/360*n,Y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n,mpp=40075016.7*Math.cos(la)/n,R=Math.ceil(2000/mpp),cota=CERO_CORRIENTES+p.altura;
+const n=256*2**14,la=lat*Math.PI/180,X=(lng+180)/360*n,Y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n,mpp=40075016.7*Math.cos(la)/n,R=Math.ceil(2000/mpp),cota=CERO[p.slug]+p.altura;
 try{const t={},pedidos=[];for(let x=Math.floor((X-R)/256);x<=Math.floor((X+R)/256);x++)for(let y=Math.floor((Y-R)/256);y<=Math.floor((Y+R)/256);y++)pedidos.push(tesela(x,y).then(d=>t[x+'/'+y]=d));await Promise.all(pedidos);
 const bajo=(px,py)=>{const d=t[Math.floor(px/256)+'/'+Math.floor(py/256)],i=((py%256)*256+(px%256))*4;return d[i]*256+d[i+1]+d[i+2]/256-32768<=cota};
 let min=Infinity;const x0=Math.floor(X),y0=Math.floor(Y);for(let dx=-R;dx<=R;dx++)for(let dy=-R;dy<=R;dy++){const q=Math.hypot(dx,dy);if(q<min&&q<=R&&bajo(x0+dx,y0+dy))min=q}
@@ -126,7 +126,7 @@ const nombres={iguazu:'Cuenca del Iguazú (Brasil)',altoparana:'Alto Paraná (Br
 function cambio(p){const h=Object.entries(p.historial||{}).sort();if(h.length<2)return null;const[a,b]=h.slice(-2);const dias=(Date.parse(b[0])-Date.parse(a[0]))/864e5;return dias===1?Math.round((b[1]-a[1])*100):null}
 function preparar(d){puertos=d.puertos.filter(p=>p.altura!=null);
 const i=puertos.find(p=>p.slug==='ituzaingo'),c=i&&cambio(i);$('salto').innerHTML=c>=30?`<div class="c ev"><strong>Ituzaingó subió ${c} cm en un día.</strong> Aguas abajo, preparen la mudanza ya.</div>`:''}
-$('aqui').onclick=()=>{$('respuesta').textContent='Buscando tu ubicación…';navigator.geolocation.getCurrentPosition(g=>{const{longitude:x,latitude:y}=g.coords;if(x<-58.95||x>-58.65||y<-27.60||y>-27.35){$('respuesta').textContent='No estás dentro de Corrientes capital.';return}mapa.jumpTo({center:[x,y],zoom:15});medir(x,y)},()=>{$('respuesta').textContent='No se pudo obtener tu ubicación. Tocá tu casa en el mapa.'},{enableHighAccuracy:true})};
+$('aqui').onclick=()=>{$('respuesta').textContent='Buscando tu ubicación…';navigator.geolocation.getCurrentPosition(g=>{const{longitude:x,latitude:y}=g.coords;const c=donde[$('lugar').value];if(Math.abs(x-c[0])>.15||Math.abs(y-c[1])>.15){$('respuesta').textContent='No estás en la localidad elegida.';return}mapa.jumpTo({center:[x,y],zoom:15});medir(x,y)},()=>{$('respuesta').textContent='No se pudo obtener tu ubicación. Tocá tu casa en el mapa.'},{enableHighAccuracy:true})};
 $('lugar').onchange=()=>{try{localStorage.setItem('lugar',$('lugar').value)}catch(e){}ver(true);};$('prov').onchange=()=>datos&&pintar();
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('pedido').value);$('copiar').textContent='Copiado'}catch(e){$('pedido').select()}};
 async function lluvia(){try{const ids=Object.keys(sitios),u='https://api.open-meteo.com/v1/forecast?latitude='+ids.map(k=>sitios[k][0])+'&longitude='+ids.map(k=>sitios[k][1])+'&daily=precipitation_sum&forecast_days=7&timezone=America%2FArgentina%2FBuenos_Aires';const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
