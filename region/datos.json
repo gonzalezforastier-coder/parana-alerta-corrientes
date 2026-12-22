@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-22T02:49:09Z",
+  "consultado": "2026-12-22T08:03:33Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -84,12 +84,13 @@
       "nombre": "Posadas",
       "alerta": 11.0,
       "evacuacion": 12.0,
-      "altura": 9.81,
-      "fecha": "2026-12-21",
-      "anterior": null,
+      "altura": 9.89,
+      "fecha": "2026-12-22",
+      "anterior": 9.81,
       "error": false,
       "historial": {
-        "2026-12-21": 9.81
+        "2026-12-21": 9.81,
+        "2026-12-22": 9.89
       },
       "serie": 14,
       "prov": "Misiones",
@@ -178,12 +179,13 @@
       "nombre": "Barranqueras (Resistencia)",
       "alerta": 6.0,
       "evacuacion": 6.5,
-      "altura": 7.83,
-      "fecha": "2026-12-21",
-      "anterior": 7.82,
+      "altura": 7.85,
+      "fecha": "2026-12-22",
+      "anterior": 7.83,
       "error": false,
       "historial": {
-        "2026-12-21": 7.83
+        "2026-12-21": 7.83,
+        "2026-12-22": 7.85
       },
       "serie": 20,
       "prov": "Chaco",
@@ -194,16 +196,17 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.97,
-      "fecha": "2026-12-21",
-      "anterior": null,
+      "altura": 4.8,
+      "fecha": "2026-12-22",
+      "anterior": 4.97,
       "error": false,
       "historial": {
         "2026-12-17": 4.95,
         "2026-12-18": 4.95,
         "2026-12-19": 4.96,
         "2026-12-20": 4.94,
-        "2026-12-21": 4.97
+        "2026-12-21": 4.97,
+        "2026-12-22": 4.8
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -214,16 +217,17 @@
       "nombre": "Itatí",
       "alerta": 6.8,
       "evacuacion": 7.5,
-      "altura": 8.97,
-      "fecha": "2026-12-21",
-      "anterior": 8.93,
+      "altura": 8.98,
+      "fecha": "2026-12-22",
+      "anterior": 8.97,
       "error": false,
       "historial": {
         "2026-12-17": 7.9,
         "2026-12-18": 8.4,
         "2026-12-19": 8.8,
         "2026-12-20": 8.91,
-        "2026-12-21": 8.97
+        "2026-12-21": 8.97,
+        "2026-12-22": 8.98
       },
       "serie": 17,
       "prov": "Corrientes",
@@ -234,16 +238,17 @@
       "nombre": "Paso de la Patria",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.61,
-      "fecha": "2026-12-21",
-      "anterior": null,
+      "altura": 8.63,
+      "fecha": "2026-12-22",
+      "anterior": 8.61,
       "error": false,
       "historial": {
         "2026-12-17": 7.55,
         "2026-12-18": 7.94,
         "2026-12-19": 8.27,
         "2026-12-20": 8.49,
-        "2026-12-21": 8.61
+        "2026-12-21": 8.61,
+        "2026-12-22": 8.63
       },
       "serie": 18,
       "prov": "Corrientes",
@@ -254,16 +259,17 @@
       "nombre": "Corrientes capital",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.07,
-      "fecha": "2026-12-21",
-      "anterior": null,
+      "altura": 8.08,
+      "fecha": "2026-12-22",
+      "anterior": 8.07,
       "error": false,
       "historial": {
         "2026-12-17": 7.2,
         "2026-12-18": 7.51,
         "2026-12-19": 7.8,
         "2026-12-20": 7.95,
-        "2026-12-21": 8.07
+        "2026-12-21": 8.07,
+        "2026-12-22": 8.08
       },
       "serie": 19,
       "prov": "Corrientes",
@@ -274,12 +280,13 @@
       "nombre": "Empedrado",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 6.5,
-      "fecha": "2026-12-21",
-      "anterior": null,
+      "altura": 6.53,
+      "fecha": "2026-12-22",
+      "anterior": 6.5,
       "error": false,
       "historial": {
-        "2026-12-21": 6.5
+        "2026-12-21": 6.5,
+        "2026-12-22": 6.53
       },
       "serie": 21,
       "prov": "Corrientes",
