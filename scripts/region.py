@@ -32,6 +32,21 @@ for p in d["puertos"]:
         if p.get("origen") == "ina":
             h = leer_ina(p["serie"])
             fechas = list(h)
+            # Prefectura suele publicar la lectura del día antes que la base del INA: se usa la más nueva.
+            try:
+                altura, fecha, _ = leer_copernicus(a_texto(descargar("https://copernicus.com.ar/rio/" + p["slug"])))
+                dias = (date.fromisoformat(fecha) - date.fromisoformat(fechas[-1])).days
+                if dias > 0 and abs(altura - h[fechas[-1]]) <= 1.0 * dias:
+                    h[fecha] = altura
+                    fechas.append(fecha)
+                elif p["fecha"] > fechas[-1] and p["fecha"] in p.get("historial", {}):
+                    h[p["fecha"]] = p["historial"][p["fecha"]]
+                    fechas.append(p["fecha"])
+            except Exception as e:  # noqa: BLE001
+                print("[aviso] sin lectura del día para", p["slug"], e, file=sys.stderr)
+                if p["fecha"] > fechas[-1] and p["fecha"] in p.get("historial", {}):
+                    h[p["fecha"]] = p["historial"][p["fecha"]]
+                    fechas.append(p["fecha"])
             p.update(altura=h[fechas[-1]], fecha=fechas[-1], anterior=h[fechas[-2]] if len(fechas) > 1 else None,
                      historial=h, error=False)
             print("[ok]", p["slug"], p["altura"], p["fecha"])
