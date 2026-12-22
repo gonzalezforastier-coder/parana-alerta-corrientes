@@ -65,6 +65,19 @@ async function cargar(){
   $('viejo').innerHTML=horas>=3?`<p class="c ev"><strong>Datos sin actualizar desde hace ${horas} horas.</strong> El río puede estar más alto. Consultá a Prefectura (106).</p>`:'';
   document.getElementById('consulta').textContent='Última consulta: '+new Date(d.consultado).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',dateStyle:'short',timeStyle:'short'});
   datos=d;pintar();lugares();
+  envivo(d);
+}
+// respaldo: si el actualizador se atrasa, la página pide al INA y usa la lectura solo si es de un día más nuevo
+async function envivo(d){
+  const hoy=new Date(),iso=n=>new Date(hoy.getTime()+n*864e5).toISOString().slice(0,10);
+  const cambios=await Promise.all(d.puertos.map(async p=>{try{
+    const r=await fetch(`https://alerta.ina.gob.ar/a5/obs/puntual/series/${p.serie}/observaciones?timestart=${iso(-4)}&timeend=${iso(2)}&format=csvless&no_id=true`,{cache:'no-store'});if(!r.ok)return 0;
+    const u=(await r.text()).trim().split('\n').map(l=>l.split(',')).filter(c=>c.length>2&&c[0].startsWith('20')).pop();if(!u)return 0;
+    const fecha=u[0].slice(0,10),altura=+u[2];
+    if(!(fecha>p.fecha)||!isFinite(altura)||Math.abs(altura-p.altura)>(Date.parse(fecha)-Date.parse(p.fecha))/864e5)return 0;
+    p.anterior=p.altura;p.altura=altura;p.fecha=fecha;(p.historial=p.historial||{})[fecha]=altura;return 1
+  }catch(e){return 0}}));
+  if(datos===d&&cambios.some(x=>x)){preparar(d);pintar();lugares()}
 }
 let datos=null;
 const donde={'puerto-iguazu':[-54.578,-25.598],libertador:[-54.592,-25.921],eldorado:[-54.640,-26.405],posadas:[-55.893,-27.365],'puerto-pilcomayo':[-57.718,-25.287],'puerto-formosa':[-58.175,-26.185],bermejo:[-58.505,-26.930],barranqueras:[-58.935,-27.485],ituzaingo:[-56.690,-27.587],itati:[-58.244,-27.268],'paso-de-la-patria':[-58.575,-27.315],corrientes:[-58.832,-27.468],empedrado:[-58.806,-27.952],'bella-vista':[-59.046,-28.508],goya:[-59.263,-29.142],esquina:[-59.530,-30.015]};
