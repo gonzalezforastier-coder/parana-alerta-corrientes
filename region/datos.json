@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-22T13:54:43Z",
+  "consultado": "2026-12-22T13:57:12Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -9,7 +9,7 @@
       "altura": 33.0,
       "fecha": "2026-12-22",
       "anterior": 33.15,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 24.7,
         "2026-12-13": 25.4,
@@ -36,7 +36,7 @@
       "altura": 18.74,
       "fecha": "2026-12-21",
       "anterior": 18.35,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 13.19,
         "2026-12-13": 13.65,
@@ -62,7 +62,7 @@
       "altura": 23.93,
       "fecha": "2026-12-21",
       "anterior": 23.6,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 17.21,
         "2026-12-13": 17.8,
@@ -105,7 +105,7 @@
       "altura": 8.83,
       "fecha": "2026-12-21",
       "anterior": 8.66,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 6.86,
         "2026-12-13": 7.03,
@@ -131,7 +131,7 @@
       "altura": 9.06,
       "fecha": "2026-12-21",
       "anterior": 8.78,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 6.9,
         "2026-12-13": 7.08,
@@ -157,7 +157,7 @@
       "altura": 7.72,
       "fecha": "2026-12-21",
       "anterior": 7.52,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 5.87,
         "2026-12-13": 5.98,
@@ -301,7 +301,7 @@
       "altura": 6.56,
       "fecha": "2026-12-22",
       "anterior": 6.41,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 5.85,
         "2026-12-13": 5.87,
@@ -325,10 +325,10 @@
       "nombre": "Goya",
       "alerta": 5.2,
       "evacuacion": 5.7,
-      "altura": 5.74,
+      "altura": 5.8,
       "fecha": "2026-12-22",
       "anterior": 5.68,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 5.47,
         "2026-12-13": 5.48,
@@ -340,7 +340,7 @@
         "2026-12-19": 5.62,
         "2026-12-20": 5.65,
         "2026-12-21": 5.68,
-        "2026-12-22": 5.74
+        "2026-12-22": 5.8
       },
       "serie": 23,
       "rio": "Paraná",
@@ -355,7 +355,7 @@
       "altura": 5.31,
       "fecha": "2026-12-22",
       "anterior": 5.24,
-      "error": true,
+      "error": false,
       "historial": {
         "2026-12-12": 5.15,
         "2026-12-13": 5.14,
