@@ -6,13 +6,38 @@ body{margin:0;background:#f4f0e6;color:#07343a;font:17px/1.45 system-ui,sans-ser
 h1{font-size:1.5rem;margin:8px 0}a{color:#07343a}.c{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-left:10px solid #7a9a8f}
 .c.al{border-color:#d9911b}.c.ev{border-color:#b3261e}.c b{font-size:2rem}.c h2{margin:0;font-size:1.1rem}.s{font-size:.85rem;color:#555}
 .tel a{display:inline-block;background:#fff;border-radius:10px;padding:8px 12px;margin:4px 4px 4px 0;font-weight:700}
+input,select,textarea,button{font:inherit;padding:8px;margin:4px 0;box-sizing:border-box}textarea{width:100%}
 </style></head><body><main>
 <h1>Río Paraná: de Posadas a Empedrado</h1>
 <p class="tel"><a href="tel:103">103 Defensa Civil</a><a href="tel:106">106 Prefectura</a><a href="tel:911">911 Emergencias</a></p>
+<div id="salto"></div>
 <p class="s" id="consulta">Cargando…</p>
 <div id="lista"></div>
+<div class="c"><h2>¿Cuánto tiempo tengo?</h2>
+<p>Medí en vertical, desde la superficie del agua hasta tu piso.</p>
+<label>Puerto más cercano<br><select id="puerto"></select></label><br>
+<label>Distancia al piso (cm)<br><input id="dist" type="number" min="1" inputmode="numeric"></label><br>
+<label>Lo que sube por día (cm)<br><input id="ritmo" type="number" min="1" inputmode="numeric"></label>
+<p id="tiempo" aria-live="polite"></p>
+<div class="s">Es distancia dividida por ritmo. La lluvia, el viento o el terreno pueden acortar el plazo. Si el agua está cerca, salí ya.</div></div>
+<div class="c"><h2>De dónde viene el agua</h2>
+<p><strong>Aunque no llueva en tu ciudad, el río puede subir.</strong></p>
+<p>Iguazú y alto Paraná → Itaipú → Yacyretá → Itatí, Paso, Corrientes, Empedrado.<br>Paraguay y Pilcomayo → Formosa → se suma antes de Corrientes y Resistencia.</p>
+<p>Informe del INA del 21/12: Itaipú largaba 29.800 m³/s; Puerto Pilcomayo 8,83 m y Formosa 9,06 m.</p>
+<div class="s">De Itaipú a Corrientes la onda tarda de 5 a 7 días (Defensa Civil). Datos fechados, no se actualizan solos.</div></div>
+<div class="c"><h2>Lluvia prevista en las cuencas y acá, 5 días</h2><div id="lluvia">Cargando…</div>
+<div class="s">Cada línea es un punto de muestra, no el total de la cuenca.</div>
+<div class="s">Modelo de <a href="https://open-meteo.com/">Open-Meteo</a>. Alertas y satélite oficiales: <a href="https://www.smn.gob.ar/alertas">alertas del SMN</a> · <a href="https://www.smn.gob.ar/satelite">satélite del SMN</a>.</div></div>
 <div class="c"><h2>Represa Yacyretá</h2>Caudal informado el 21/12/2026: alrededor de <strong>39.000 m³/s</strong> (promedio normal citado: 14.000).
 <div class="s">Dato fechado, no se actualiza solo. Lo que sale de la represa llega aguas abajo con demora. Informes: <a href="https://www.eby.gov.py/">Entidad Binacional Yacyretá</a> y <a href="https://alerta.ina.gob.ar/a5/diario/reporte_diario">pronóstico del INA</a>.</div></div>
+<div class="c"><h2>Qué se anunció y cuándo</h2><ul>
+<li>14/12: el INA estimaba el pico <a href="https://www.ellitoral.com.ar/sociedad/2026-12-14-17-44-0-el-rio-parana-supero-el-nivel-de-alerta-en-corrientes-itati-y-paso-de-la-patria-y-preven-una-fuerte-crecida">entre el 20 y el 23/12</a>.</li>
+<li>21/12: Defensa Civil, <a href="https://diarioepoca.com/1398142-el-parana-llegaria-a-838-metros-en-corrientes-y-la-alerta-seguiria-hasta-otono">Corrientes 8,38 m el 29/12; Paso 8,70 a 8,80; Itatí 9,15 a 9,30</a>.</li>
+<li>21/12: el INA veía un <a href="https://alerta.ina.gob.ar/a5/diario/reporte_diario">posible pico en 5 a 7 días</a> en Corrientes.</li></ul></div>
+<div class="c"><h2>Pedí la información</h2><textarea id="pedido" readonly rows="9">A la Dirección de Defensa Civil de Corrientes:
+Conforme a la Ley 25.831, solicito respetuosamente el pronóstico de altura del río para [localidad], la fecha en que se recibió, los avisos emitidos a la población y el plan de evacuación previsto. Dada la emergencia, ruego una respuesta urgente y la publicación diaria de estos datos.
+Nombre, DNI, domicilio y contacto.</textarea><br><button id="copiar" type="button">Copiar pedido</button>
+<div class="s">El plazo legal es de hasta 30 días hábiles: no sirve como alerta. Para urgencias, 103 y 106.</div></div>
 <p class="s"><strong>Aviso.</strong> No es un organismo oficial ni un servicio de alerta. Lecturas de Prefectura Naval Argentina tomadas de <a href="https://copernicus.com.ar/rio/parana">Copernicus Argentina</a>; pueden tener demoras o errores. Ante una crecida, seguí las indicaciones de Defensa Civil y Prefectura.</p>
 <p><a href="../">Mapa de cotas de Corrientes capital</a> · <a href="https://gonzalezforastier-coder.github.io/parana-alerta-paso/">Paso de la Patria</a></p>
 </main><script>
@@ -22,6 +47,7 @@ async function cargar(){
   let d;
   try{const r=await fetch('https://raw.githubusercontent.com/gonzalezforastier-coder/parana-alerta-corrientes/main/region/datos.json?t='+Date.now(),{cache:'no-store'});d=await r.json()}
   catch(e){try{d=await (await fetch('datos.json?t='+Date.now())).json()}catch(x){document.getElementById('consulta').textContent='No se pudieron cargar los datos.';return}}
+  preparar(d);
   document.getElementById('consulta').textContent='Última consulta: '+new Date(d.consultado).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',dateStyle:'short',timeStyle:'short'});
   document.getElementById('lista').innerHTML=d.puertos.map(p=>{
     const cls=p.altura>=p.evacuacion?'ev':p.altura>=p.alerta?'al':'';
@@ -29,5 +55,19 @@ async function cargar(){
     const t=p.anterior==null?'':p.altura>p.anterior?' ↑':' ↓';
     return `<div class="c ${cls}"><h2>${p.nombre}</h2><b>${f(p.altura)} m${t}</b><div><strong>${est}</strong></div><div class="s">Lectura del ${dia(p.fecha)} · alerta ${f(p.alerta)} m · evacuación ${f(p.evacuacion)} m${p.error?' · no se pudo actualizar':''}</div></div>`}).join('');
 }
+const $=id=>document.getElementById(id);
+let puertos=[];
+const sitios={iguazu:[-25.50,-51.45],altoparana:[-23.77,-53.32],paraguay:[-23.40,-57.43],pilcomayo:[-22.35,-60.04],ituzaingo:[-27.59,-56.69],itati:[-27.27,-58.24],'paso-de-la-patria':[-27.32,-58.57],corrientes:[-27.47,-58.83],empedrado:[-27.95,-58.81]};
+const nombres={iguazu:'Cuenca del Iguazú (Brasil)',altoparana:'Alto Paraná (Brasil)',paraguay:'Paraguay medio (Concepción)',pilcomayo:'Pilcomayo (Chaco paraguayo)',ituzaingo:'Ituzaingó',itati:'Itatí','paso-de-la-patria':'Paso de la Patria',corrientes:'Corrientes',empedrado:'Empedrado'};
+function cambio(p){const h=Object.entries(p.historial||{}).sort();if(h.length<2)return null;const[a,b]=h.slice(-2);const dias=(Date.parse(b[0])-Date.parse(a[0]))/864e5;return dias===1?Math.round((b[1]-a[1])*100):null}
+function calcular(){const d=+$('dist').value,r=+$('ritmo').value;if(!(d>0&&r>0)){$('tiempo').textContent='Completá los dos números.';return}const h=d/r*24;$('tiempo').innerHTML=`<strong>${d} cm ÷ ${r} cm por día = ${(d/r).toFixed(1).replace('.',',')} días (unas ${Math.round(h)} horas)</strong>`}
+function elegir(){const p=puertos.find(x=>x.slug===$('puerto').value),c=p&&cambio(p);$('ritmo').value=c>0?c:'';calcular()}
+function preparar(d){puertos=d.puertos;const sel=$('puerto'),v=sel.value||'paso-de-la-patria';sel.innerHTML=puertos.map(p=>`<option value="${p.slug}">${p.nombre}</option>`).join('');sel.value=v;if(!$('ritmo').value)elegir();
+const i=puertos.find(p=>p.slug==='ituzaingo'),c=i&&cambio(i);$('salto').innerHTML=c>=30?`<div class="c ev"><strong>Ituzaingó subió ${c} cm en un día.</strong> Aguas abajo, preparen la mudanza ya.</div>`:''}
+$('puerto').onchange=elegir;$('dist').oninput=calcular;$('ritmo').oninput=calcular;
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('pedido').value);$('copiar').textContent='Copiado'}catch(e){$('pedido').select()}};
+async function lluvia(){try{const ids=Object.keys(sitios),u='https://api.open-meteo.com/v1/forecast?latitude='+ids.map(k=>sitios[k][0])+'&longitude='+ids.map(k=>sitios[k][1])+'&daily=precipitation_sum&forecast_days=5&timezone=America%2FArgentina%2FBuenos_Aires';const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
+$('lluvia').innerHTML=j.map((x,n)=>`<p><strong>${nombres[ids[n]]}</strong><br>${x.daily.time.map((f,m)=>dia(f)+': '+Math.round(x.daily.precipitation_sum[m])+' mm').join(' · ')}</p>`).join('')}catch(e){$('lluvia').textContent='No se pudo consultar el pronóstico. Mirá las alertas del SMN.'}}
+lluvia();
 cargar();setInterval(cargar,300000);
 </script></body></html>

@@ -19,6 +19,9 @@ for p in d["puertos"]:
         if altura != p["altura"]:
             p["anterior"] = p["altura"]
         p.update(altura=altura, fecha=fecha, error=False)
+        h = p.setdefault("historial", {})
+        h[fecha] = altura
+        p["historial"] = dict(sorted(h.items())[-10:])
         print("[ok]", p["slug"], altura, fecha)
     except Exception as e:  # noqa: BLE001
         p["error"] = True

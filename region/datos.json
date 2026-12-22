@@ -9,7 +9,10 @@
       "altura": 9.81,
       "fecha": "2026-12-21",
       "anterior": null,
-      "error": false
+      "error": false,
+      "historial": {
+        "2026-12-21": 9.81
+      }
     },
     {
       "slug": "ituzaingo",
@@ -19,7 +22,14 @@
       "altura": 4.97,
       "fecha": "2026-12-21",
       "anterior": null,
-      "error": false
+      "error": false,
+      "historial": {
+        "2026-12-17": 4.95,
+        "2026-12-18": 4.95,
+        "2026-12-19": 4.96,
+        "2026-12-20": 4.94,
+        "2026-12-21": 4.97
+      }
     },
     {
       "slug": "itati",
@@ -29,7 +39,14 @@
       "altura": 8.97,
       "fecha": "2026-12-21",
       "anterior": 8.93,
-      "error": false
+      "error": false,
+      "historial": {
+        "2026-12-17": 7.9,
+        "2026-12-18": 8.4,
+        "2026-12-19": 8.8,
+        "2026-12-20": 8.91,
+        "2026-12-21": 8.97
+      }
     },
     {
       "slug": "paso-de-la-patria",
@@ -39,7 +56,14 @@
       "altura": 8.61,
       "fecha": "2026-12-21",
       "anterior": null,
-      "error": false
+      "error": false,
+      "historial": {
+        "2026-12-17": 7.55,
+        "2026-12-18": 7.94,
+        "2026-12-19": 8.27,
+        "2026-12-20": 8.49,
+        "2026-12-21": 8.61
+      }
     },
     {
       "slug": "corrientes",
@@ -49,7 +73,14 @@
       "altura": 8.07,
       "fecha": "2026-12-21",
       "anterior": null,
-      "error": false
+      "error": false,
+      "historial": {
+        "2026-12-17": 7.2,
+        "2026-12-18": 7.51,
+        "2026-12-19": 7.8,
+        "2026-12-20": 7.95,
+        "2026-12-21": 8.07
+      }
     },
     {
       "slug": "barranqueras",
@@ -59,7 +90,10 @@
       "altura": 7.82,
       "fecha": "2026-12-21",
       "anterior": 7.81,
-      "error": false
+      "error": false,
+      "historial": {
+        "2026-12-21": 7.82
+      }
     },
     {
       "slug": "empedrado",
@@ -69,7 +103,10 @@
       "altura": 6.5,
       "fecha": "2026-12-21",
       "anterior": null,
-      "error": false
+      "error": false,
+      "historial": {
+        "2026-12-21": 6.5
+      }
     }
   ]
 }
