@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-22T15:50:54Z",
+  "consultado": "2026-12-22T21:11:48Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -185,13 +185,13 @@
       "nombre": "Barranqueras (Resistencia)",
       "alerta": 6.0,
       "evacuacion": 6.5,
-      "altura": 7.88,
+      "altura": 7.9,
       "fecha": "2026-12-22",
-      "anterior": 7.86,
+      "anterior": 7.88,
       "error": false,
       "historial": {
         "2026-12-21": 7.83,
-        "2026-12-22": 7.88
+        "2026-12-22": 7.9
       },
       "serie": 20,
       "prov": "Chaco",
@@ -202,9 +202,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.7,
+      "altura": 4.68,
       "fecha": "2026-12-22",
-      "anterior": 4.5,
+      "anterior": 4.7,
       "error": false,
       "historial": {
         "2026-12-17": 4.95,
@@ -212,7 +212,7 @@
         "2026-12-19": 4.96,
         "2026-12-20": 4.94,
         "2026-12-21": 4.97,
-        "2026-12-22": 4.7
+        "2026-12-22": 4.68
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -265,9 +265,9 @@
       "nombre": "Corrientes capital",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.1,
+      "altura": 8.12,
       "fecha": "2026-12-22",
-      "anterior": 8.09,
+      "anterior": 8.1,
       "error": false,
       "historial": {
         "2026-12-17": 7.2,
@@ -275,7 +275,7 @@
         "2026-12-19": 7.8,
         "2026-12-20": 7.95,
         "2026-12-21": 8.07,
-        "2026-12-22": 8.1
+        "2026-12-22": 8.12
       },
       "serie": 19,
       "prov": "Corrientes",
@@ -286,13 +286,13 @@
       "nombre": "Empedrado",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 6.56,
+      "altura": 6.57,
       "fecha": "2026-12-22",
-      "anterior": 6.54,
+      "anterior": 6.56,
       "error": false,
       "historial": {
         "2026-12-21": 6.5,
-        "2026-12-22": 6.56
+        "2026-12-22": 6.57
       },
       "serie": 21,
       "prov": "Corrientes",
