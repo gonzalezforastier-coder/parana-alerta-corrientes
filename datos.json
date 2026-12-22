@@ -2,7 +2,7 @@
   "version": 1,
   "escala": {
     "nombre": "Puerto Corrientes",
-    "cero_igin_m": 41.42,
+    "cero_igin_m": 42.39,
     "alerta_m": 6.5,
     "evacuacion_m": 7.0,
     "calibracion_m": 0
