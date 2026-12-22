@@ -64,15 +64,21 @@ for p in d["puertos"]:
         p.pop("hora", None)
         p.pop("fuente", None)
         if p.get("origen") == "ina":
-            h = leer_ina(p["serie"])
+            try:
+                h, sin_ina = leer_ina(p["serie"]), False
+            except Exception as e:  # noqa: BLE001
+                # si el INA está caído no se abandona el puerto: se sigue con Copernicus
+                print("[aviso] INA no responde para", p["slug"], e, file=sys.stderr)
+                h, sin_ina = dict(sorted(p.get("historial", {}).items())), True
             fechas = list(h)
             # Prefectura suele publicar la lectura del día antes que la base del INA: se usa la más nueva.
             try:
                 altura, fecha, _ = leer_copernicus(a_texto(descargar("https://copernicus.com.ar/rio/" + p["slug"])))
                 dias = (date.fromisoformat(fecha) - date.fromisoformat(fechas[-1])).days
-                if dias > 0 and abs(altura - h[fechas[-1]]) <= 1.0 * dias:
+                if (dias > 0 or (sin_ina and dias == 0)) and abs(altura - h[fechas[-1]]) <= 1.0 * max(dias, 1):
                     h[fecha] = altura
-                    fechas.append(fecha)
+                    fechas = sorted(h)
+                    sin_ina = False
                 elif p["fecha"] > fechas[-1] and p["fecha"] in p.get("historial", {}):
                     h[p["fecha"]] = p["historial"][p["fecha"]]
                     fechas.append(p["fecha"])
@@ -82,7 +88,7 @@ for p in d["puertos"]:
                     h[p["fecha"]] = p["historial"][p["fecha"]]
                     fechas.append(p["fecha"])
             p.update(altura=h[fechas[-1]], fecha=fechas[-1], anterior=h[fechas[-2]] if len(fechas) > 1 else None,
-                     historial=h, error=False)
+                     historial=h, error=sin_ina)
             print("[ok]", p["slug"], p["altura"], p["fecha"])
             continue
         altura, fecha, _ = leer_copernicus(a_texto(descargar("https://copernicus.com.ar/rio/" + p["slug"])))
