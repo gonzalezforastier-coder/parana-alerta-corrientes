@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-22T08:03:33Z",
+  "consultado": "2026-12-22T11:57:21Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -179,13 +179,13 @@
       "nombre": "Barranqueras (Resistencia)",
       "alerta": 6.0,
       "evacuacion": 6.5,
-      "altura": 7.85,
+      "altura": 7.86,
       "fecha": "2026-12-22",
-      "anterior": 7.83,
+      "anterior": 7.85,
       "error": false,
       "historial": {
         "2026-12-21": 7.83,
-        "2026-12-22": 7.85
+        "2026-12-22": 7.86
       },
       "serie": 20,
       "prov": "Chaco",
@@ -196,9 +196,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.8,
+      "altura": 4.5,
       "fecha": "2026-12-22",
-      "anterior": 4.97,
+      "anterior": 4.8,
       "error": false,
       "historial": {
         "2026-12-17": 4.95,
@@ -206,7 +206,7 @@
         "2026-12-19": 4.96,
         "2026-12-20": 4.94,
         "2026-12-21": 4.97,
-        "2026-12-22": 4.8
+        "2026-12-22": 4.5
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -238,9 +238,9 @@
       "nombre": "Paso de la Patria",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.63,
+      "altura": 8.64,
       "fecha": "2026-12-22",
-      "anterior": 8.61,
+      "anterior": 8.63,
       "error": false,
       "historial": {
         "2026-12-17": 7.55,
@@ -248,7 +248,7 @@
         "2026-12-19": 8.27,
         "2026-12-20": 8.49,
         "2026-12-21": 8.61,
-        "2026-12-22": 8.63
+        "2026-12-22": 8.64
       },
       "serie": 18,
       "prov": "Corrientes",
@@ -259,9 +259,9 @@
       "nombre": "Corrientes capital",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.08,
+      "altura": 8.09,
       "fecha": "2026-12-22",
-      "anterior": 8.07,
+      "anterior": 8.08,
       "error": false,
       "historial": {
         "2026-12-17": 7.2,
@@ -269,7 +269,7 @@
         "2026-12-19": 7.8,
         "2026-12-20": 7.95,
         "2026-12-21": 8.07,
-        "2026-12-22": 8.08
+        "2026-12-22": 8.09
       },
       "serie": 19,
       "prov": "Corrientes",
