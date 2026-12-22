@@ -57,9 +57,11 @@ Nombre, DNI, domicilio y contacto.</textarea><br><button id="copiar" type="butto
 const f=n=>n.toFixed(2).replace('.',',');
 const dia=s=>s.slice(8,10)+'/'+s.slice(5,7);
 async function cargar(){
-  let d;
-  try{const r=await fetch('https://raw.githubusercontent.com/gonzalezforastier-coder/parana-alerta-corrientes/main/region/datos.json?t='+Date.now(),{cache:'no-store'});d=await r.json()}
-  catch(e){try{d=await (await fetch('datos.json?t='+Date.now())).json()}catch(x){document.getElementById('consulta').textContent='No se pudieron cargar los datos.';return}}
+  // hay dos copias de los datos y cada una puede demorar unos minutos: se usa la de consulta más nueva
+  const leer=u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
+  const d=(await Promise.all([leer('https://raw.githubusercontent.com/gonzalezforastier-coder/parana-alerta-corrientes/main/region/datos.json'),leer('datos.json')]))
+    .filter(x=>x&&x.puertos).sort((a,b)=>Date.parse(b.consultado)-Date.parse(a.consultado))[0];
+  if(!d){document.getElementById('consulta').textContent='No se pudieron cargar los datos.';return}
   preparar(d);
   const horas=Math.floor((Date.now()-Date.parse(d.consultado))/36e5);
   $('viejo').innerHTML=horas>=3?`<p class="c ev"><strong>Datos sin actualizar desde hace ${horas} horas.</strong> El río puede estar más alto. Consultá a Prefectura (106).</p>`:'';
