@@ -2,8 +2,53 @@
   "consultado": "2026-12-22T01:42:00Z",
   "puertos": [
     {
+      "slug": "puerto-iguazu",
+      "nombre": "Puerto Iguazú",
+      "alerta": 25.0,
+      "evacuacion": 28.0,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 9,
+      "rio": "Iguazú",
+      "origen": "ina",
+      "prov": "Misiones"
+    },
+    {
+      "slug": "libertador",
+      "nombre": "Puerto Libertador",
+      "alerta": 14.5,
+      "evacuacion": 15.5,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 12,
+      "rio": "Paraná",
+      "origen": "ina",
+      "prov": "Misiones"
+    },
+    {
+      "slug": "eldorado",
+      "nombre": "Eldorado",
+      "alerta": 23.0,
+      "evacuacion": 25.0,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 11,
+      "rio": "Paraná",
+      "origen": "ina",
+      "prov": "Misiones"
+    },
+    {
       "slug": "posadas",
-      "nombre": "Posadas (Misiones)",
+      "nombre": "Posadas",
       "alerta": 11.0,
       "evacuacion": 12.0,
       "altura": 9.81,
@@ -12,7 +57,71 @@
       "error": false,
       "historial": {
         "2026-12-21": 9.81
-      }
+      },
+      "serie": 14,
+      "prov": "Misiones",
+      "rio": "Paraná"
+    },
+    {
+      "slug": "puerto-pilcomayo",
+      "nombre": "Clorinda (Puerto Pilcomayo)",
+      "alerta": 5.35,
+      "evacuacion": 6.0,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 55,
+      "rio": "Paraguay",
+      "origen": "ina",
+      "prov": "Formosa"
+    },
+    {
+      "slug": "puerto-formosa",
+      "nombre": "Formosa capital",
+      "alerta": 7.8,
+      "evacuacion": 8.3,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 57,
+      "rio": "Paraguay",
+      "origen": "ina",
+      "prov": "Formosa"
+    },
+    {
+      "slug": "bermejo",
+      "nombre": "Puerto Bermejo",
+      "alerta": 6.5,
+      "evacuacion": 7.0,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 58,
+      "rio": "Paraguay",
+      "origen": "ina",
+      "prov": "Chaco"
+    },
+    {
+      "slug": "barranqueras",
+      "nombre": "Barranqueras (Resistencia)",
+      "alerta": 6.0,
+      "evacuacion": 6.5,
+      "altura": 7.82,
+      "fecha": "2026-12-21",
+      "anterior": 7.81,
+      "error": false,
+      "historial": {
+        "2026-12-21": 7.82
+      },
+      "serie": 20,
+      "prov": "Chaco",
+      "rio": "Paraná"
     },
     {
       "slug": "ituzaingo",
@@ -29,7 +138,10 @@
         "2026-12-19": 4.96,
         "2026-12-20": 4.94,
         "2026-12-21": 4.97
-      }
+      },
+      "serie": 15,
+      "prov": "Corrientes",
+      "rio": "Paraná"
     },
     {
       "slug": "itati",
@@ -46,7 +158,10 @@
         "2026-12-19": 8.8,
         "2026-12-20": 8.91,
         "2026-12-21": 8.97
-      }
+      },
+      "serie": 17,
+      "prov": "Corrientes",
+      "rio": "Paraná"
     },
     {
       "slug": "paso-de-la-patria",
@@ -63,7 +178,10 @@
         "2026-12-19": 8.27,
         "2026-12-20": 8.49,
         "2026-12-21": 8.61
-      }
+      },
+      "serie": 18,
+      "prov": "Corrientes",
+      "rio": "Paraná"
     },
     {
       "slug": "corrientes",
@@ -80,20 +198,10 @@
         "2026-12-19": 7.8,
         "2026-12-20": 7.95,
         "2026-12-21": 8.07
-      }
-    },
-    {
-      "slug": "barranqueras",
-      "nombre": "Barranqueras (Resistencia)",
-      "alerta": 6.0,
-      "evacuacion": 6.5,
-      "altura": 7.82,
-      "fecha": "2026-12-21",
-      "anterior": 7.81,
-      "error": false,
-      "historial": {
-        "2026-12-21": 7.82
-      }
+      },
+      "serie": 19,
+      "prov": "Corrientes",
+      "rio": "Paraná"
     },
     {
       "slug": "empedrado",
@@ -106,7 +214,55 @@
       "error": false,
       "historial": {
         "2026-12-21": 6.5
-      }
+      },
+      "serie": 21,
+      "prov": "Corrientes",
+      "rio": "Paraná"
+    },
+    {
+      "slug": "bella-vista",
+      "nombre": "Bella Vista",
+      "alerta": 6.0,
+      "evacuacion": 6.4,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 22,
+      "rio": "Paraná",
+      "origen": "ina",
+      "prov": "Corrientes"
+    },
+    {
+      "slug": "goya",
+      "nombre": "Goya",
+      "alerta": 5.2,
+      "evacuacion": 5.7,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 23,
+      "rio": "Paraná",
+      "origen": "ina",
+      "prov": "Corrientes"
+    },
+    {
+      "slug": "esquina",
+      "nombre": "Esquina",
+      "alerta": 5.0,
+      "evacuacion": 5.4,
+      "altura": null,
+      "fecha": null,
+      "anterior": null,
+      "error": false,
+      "historial": {},
+      "serie": 25,
+      "rio": "Paraná",
+      "origen": "ina",
+      "prov": "Corrientes"
     }
   ]
 }
