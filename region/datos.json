@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-22T12:02:09Z",
+  "consultado": "2026-12-22T13:54:43Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -9,7 +9,7 @@
       "altura": 33.0,
       "fecha": "2026-12-22",
       "anterior": 33.15,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 24.7,
         "2026-12-13": 25.4,
@@ -36,7 +36,7 @@
       "altura": 18.74,
       "fecha": "2026-12-21",
       "anterior": 18.35,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 13.19,
         "2026-12-13": 13.65,
@@ -62,7 +62,7 @@
       "altura": 23.93,
       "fecha": "2026-12-21",
       "anterior": 23.6,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 17.21,
         "2026-12-13": 17.8,
@@ -105,7 +105,7 @@
       "altura": 8.83,
       "fecha": "2026-12-21",
       "anterior": 8.66,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 6.86,
         "2026-12-13": 7.03,
@@ -131,7 +131,7 @@
       "altura": 9.06,
       "fecha": "2026-12-21",
       "anterior": 8.78,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 6.9,
         "2026-12-13": 7.08,
@@ -157,7 +157,7 @@
       "altura": 7.72,
       "fecha": "2026-12-21",
       "anterior": 7.52,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 5.87,
         "2026-12-13": 5.98,
@@ -197,9 +197,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.5,
+      "altura": 4.7,
       "fecha": "2026-12-22",
-      "anterior": 4.8,
+      "anterior": 4.5,
       "error": false,
       "historial": {
         "2026-12-17": 4.95,
@@ -207,7 +207,7 @@
         "2026-12-19": 4.96,
         "2026-12-20": 4.94,
         "2026-12-21": 4.97,
-        "2026-12-22": 4.5
+        "2026-12-22": 4.7
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -281,13 +281,13 @@
       "nombre": "Empedrado",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 6.53,
+      "altura": 6.54,
       "fecha": "2026-12-22",
-      "anterior": 6.5,
+      "anterior": 6.53,
       "error": false,
       "historial": {
         "2026-12-21": 6.5,
-        "2026-12-22": 6.53
+        "2026-12-22": 6.54
       },
       "serie": 21,
       "prov": "Corrientes",
@@ -301,7 +301,7 @@
       "altura": 6.56,
       "fecha": "2026-12-22",
       "anterior": 6.41,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 5.85,
         "2026-12-13": 5.87,
@@ -328,7 +328,7 @@
       "altura": 5.74,
       "fecha": "2026-12-22",
       "anterior": 5.68,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 5.47,
         "2026-12-13": 5.48,
@@ -355,7 +355,7 @@
       "altura": 5.31,
       "fecha": "2026-12-22",
       "anterior": 5.24,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-12": 5.15,
         "2026-12-13": 5.14,
