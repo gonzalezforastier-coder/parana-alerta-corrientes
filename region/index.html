@@ -71,7 +71,7 @@ const donde={'puerto-iguazu':[-54.578,-25.598],libertador:[-54.592,-25.921],eldo
 // barranqueras: sin mancha, porque el relieve no permite saber qué protegen las defensas
 const CERO={corrientes:42.39,empedrado:39.68};
 // de menor a mayor riesgo: clase APA, color propio (sin verde, para que no parezca seguro), texto
-const Z=[['Leve','#fff59d','Amarillo claro: riesgo leve'],['Leve Regulada','#ffd54f','Amarillo: riesgo leve, con reglas para construir'],['Severa','#fb8c00','Naranja: zona de restricción severa'],['Prohibida','#d32f2f','Rojo: zona prohibida por riesgo de inundación']];
+const Z=[['Factible de Urbanizar','#bdbdbd','Gris: zona «factible de urbanizar»'],['Leve','#fff59d','Amarillo claro: riesgo leve'],['Leve Regulada','#ffd54f','Amarillo: riesgo leve, con reglas para construir'],['Severa','#fb8c00','Naranja: zona de restricción severa'],['Prohibida','#d32f2f','Rojo: zona prohibida por riesgo de inundación']];
 let zonas=null;
 const cargarZonas=()=>zonas||(zonas=fetch('zonas-apa.geojson').then(r=>{if(!r.ok)throw 0;return r.json()}).then(g=>{g.features.forEach(f=>f.properties.n=Z.findIndex(z=>z[0]===f.properties.z));return g}).catch(e=>{zonas=null;throw e}));
 async function pintarZonas(){const si=$('lugar').value==='barranqueras';
