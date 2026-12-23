@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-23T15:19:31Z",
+  "consultado": "2026-12-23T20:49:14Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -87,14 +87,14 @@
       "nombre": "Posadas",
       "alerta": 11.0,
       "evacuacion": 12.0,
-      "altura": 10.05,
+      "altura": 10.13,
       "fecha": "2026-12-23",
-      "anterior": 9.95,
+      "anterior": 10.05,
       "error": false,
       "historial": {
         "2026-12-21": 9.81,
         "2026-12-22": 9.95,
-        "2026-12-23": 10.05
+        "2026-12-23": 10.13
       },
       "serie": 14,
       "prov": "Misiones",
@@ -204,9 +204,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.69,
+      "altura": 4.74,
       "fecha": "2026-12-23",
-      "anterior": 4.68,
+      "anterior": 4.69,
       "error": false,
       "historial": {
         "2026-12-17": 4.95,
@@ -215,7 +215,7 @@
         "2026-12-20": 4.94,
         "2026-12-21": 4.97,
         "2026-12-22": 4.74,
-        "2026-12-23": 4.69
+        "2026-12-23": 4.74
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -226,9 +226,9 @@
       "nombre": "Itatí",
       "alerta": 6.8,
       "evacuacion": 7.5,
-      "altura": 8.96,
+      "altura": 8.93,
       "fecha": "2026-12-23",
-      "anterior": 8.97,
+      "anterior": 8.96,
       "error": false,
       "historial": {
         "2026-12-17": 7.9,
@@ -237,7 +237,7 @@
         "2026-12-20": 8.91,
         "2026-12-21": 8.97,
         "2026-12-22": 8.97,
-        "2026-12-23": 8.96
+        "2026-12-23": 8.93
       },
       "serie": 17,
       "prov": "Corrientes",
@@ -292,14 +292,14 @@
       "nombre": "Empedrado",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 6.63,
+      "altura": 6.65,
       "fecha": "2026-12-23",
-      "anterior": 6.6,
+      "anterior": 6.63,
       "error": false,
       "historial": {
         "2026-12-21": 6.5,
         "2026-12-22": 6.57,
-        "2026-12-23": 6.63
+        "2026-12-23": 6.65
       },
       "serie": 21,
       "prov": "Corrientes",
