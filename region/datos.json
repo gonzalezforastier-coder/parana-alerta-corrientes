@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-25T14:56:54Z",
+  "consultado": "2026-12-25T20:32:16Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -85,16 +85,16 @@
       "nombre": "Posadas",
       "alerta": 11.0,
       "evacuacion": 12.0,
-      "altura": 10.26,
+      "altura": 10.28,
       "fecha": "2026-12-25",
-      "anterior": 10.23,
+      "anterior": 10.26,
       "error": false,
       "historial": {
         "2026-12-21": 9.81,
         "2026-12-22": 9.95,
         "2026-12-23": 10.13,
         "2026-12-24": 10.23,
-        "2026-12-25": 10.26
+        "2026-12-25": 10.28
       },
       "serie": 14,
       "prov": "Misiones",
@@ -203,9 +203,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.8,
+      "altura": 4.86,
       "fecha": "2026-12-25",
-      "anterior": 4.77,
+      "anterior": 4.8,
       "error": false,
       "historial": {
         "2026-12-17": 4.95,
@@ -216,7 +216,7 @@
         "2026-12-22": 4.74,
         "2026-12-23": 4.75,
         "2026-12-24": 4.8,
-        "2026-12-25": 4.8
+        "2026-12-25": 4.86
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -275,9 +275,9 @@
       "nombre": "Corrientes capital",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.16,
+      "altura": 8.17,
       "fecha": "2026-12-25",
-      "anterior": 8.15,
+      "anterior": 8.16,
       "error": false,
       "historial": {
         "2026-12-17": 7.2,
@@ -288,7 +288,7 @@
         "2026-12-22": 8.11,
         "2026-12-23": 8.14,
         "2026-12-24": 8.14,
-        "2026-12-25": 8.16
+        "2026-12-25": 8.17
       },
       "serie": 19,
       "prov": "Corrientes",
@@ -299,16 +299,16 @@
       "nombre": "Empedrado",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 6.73,
+      "altura": 6.74,
       "fecha": "2026-12-25",
-      "anterior": 6.71,
+      "anterior": 6.73,
       "error": false,
       "historial": {
         "2026-12-21": 6.5,
         "2026-12-22": 6.57,
         "2026-12-23": 6.67,
         "2026-12-24": 6.71,
-        "2026-12-25": 6.73
+        "2026-12-25": 6.74
       },
       "serie": 21,
       "prov": "Corrientes",
@@ -319,7 +319,7 @@
       "nombre": "Bella Vista",
       "alerta": 6.0,
       "evacuacion": 6.4,
-      "altura": 6.96,
+      "altura": 6.98,
       "fecha": "2026-12-25",
       "anterior": 6.85,
       "error": false,
@@ -334,7 +334,7 @@
         "2026-12-22": 6.56,
         "2026-12-23": 6.73,
         "2026-12-24": 6.85,
-        "2026-12-25": 6.96
+        "2026-12-25": 6.98
       },
       "serie": 22,
       "rio": "Paraná",
@@ -346,7 +346,7 @@
       "nombre": "Goya",
       "alerta": 5.2,
       "evacuacion": 5.7,
-      "altura": 6.3,
+      "altura": 6.37,
       "fecha": "2026-12-25",
       "anterior": 6.11,
       "error": false,
@@ -361,7 +361,7 @@
         "2026-12-22": 5.74,
         "2026-12-23": 5.91,
         "2026-12-24": 6.11,
-        "2026-12-25": 6.3
+        "2026-12-25": 6.37
       },
       "serie": 23,
       "rio": "Paraná",
@@ -373,7 +373,7 @@
       "nombre": "Esquina",
       "alerta": 5.0,
       "evacuacion": 5.4,
-      "altura": 5.51,
+      "altura": 5.52,
       "fecha": "2026-12-25",
       "anterior": 5.39,
       "error": false,
@@ -388,7 +388,7 @@
         "2026-12-22": 5.26,
         "2026-12-23": 5.34,
         "2026-12-24": 5.39,
-        "2026-12-25": 5.51
+        "2026-12-25": 5.52
       },
       "serie": 25,
       "rio": "Paraná",
