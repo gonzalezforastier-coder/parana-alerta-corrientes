@@ -1,12 +1,12 @@
 {
-  "consultado": "2026-12-26T06:37:23Z",
+  "consultado": "2026-12-26T13:44:58Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
       "nombre": "Puerto Iguazú",
       "alerta": 25.0,
       "evacuacion": 28.0,
-      "altura": 31.6,
+      "altura": 31.2,
       "fecha": "2026-12-26",
       "anterior": 33.0,
       "error": false,
@@ -20,7 +20,7 @@
         "2026-12-22": 33.1,
         "2026-12-23": 33.0,
         "2026-12-24": 33.0,
-        "2026-12-26": 31.6
+        "2026-12-26": 31.2
       },
       "serie": 9,
       "rio": "Iguazú",
@@ -103,9 +103,9 @@
       "nombre": "Clorinda (Puerto Pilcomayo)",
       "alerta": 5.35,
       "evacuacion": 6.0,
-      "altura": 9.24,
-      "fecha": "2026-12-24",
-      "anterior": 9.13,
+      "altura": 9.41,
+      "fecha": "2026-12-26",
+      "anterior": 9.24,
       "error": false,
       "historial": {
         "2026-12-16": 7.73,
@@ -116,7 +116,8 @@
         "2026-12-21": 8.83,
         "2026-12-22": 8.99,
         "2026-12-23": 9.13,
-        "2026-12-24": 9.24
+        "2026-12-24": 9.24,
+        "2026-12-26": 9.41
       },
       "serie": 55,
       "rio": "Paraguay",
@@ -178,9 +179,9 @@
       "nombre": "Barranqueras (Resistencia)",
       "alerta": 6.0,
       "evacuacion": 6.5,
-      "altura": 7.96,
+      "altura": 8.0,
       "fecha": "2026-12-26",
-      "anterior": 7.92,
+      "anterior": 7.96,
       "error": false,
       "historial": {
         "2026-12-21": 7.83,
@@ -188,7 +189,7 @@
         "2026-12-23": 7.9,
         "2026-12-24": 7.91,
         "2026-12-25": 7.92,
-        "2026-12-26": 7.96
+        "2026-12-26": 8.0
       },
       "serie": 20,
       "prov": "Chaco",
@@ -199,9 +200,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.84,
+      "altura": 4.78,
       "fecha": "2026-12-26",
-      "anterior": 4.86,
+      "anterior": 4.84,
       "error": false,
       "historial": {
         "2026-12-17": 4.95,
@@ -213,7 +214,7 @@
         "2026-12-23": 4.75,
         "2026-12-24": 4.8,
         "2026-12-25": 4.84,
-        "2026-12-26": 4.84
+        "2026-12-26": 4.78
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -249,9 +250,9 @@
       "nombre": "Paso de la Patria",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.71,
+      "altura": 8.72,
       "fecha": "2026-12-26",
-      "anterior": 8.69,
+      "anterior": 8.71,
       "error": false,
       "historial": {
         "2026-12-17": 7.55,
@@ -263,7 +264,7 @@
         "2026-12-23": 8.66,
         "2026-12-24": 8.68,
         "2026-12-25": 8.71,
-        "2026-12-26": 8.71
+        "2026-12-26": 8.72
       },
       "serie": 18,
       "prov": "Corrientes",
@@ -299,9 +300,9 @@
       "nombre": "Empedrado",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 6.75,
+      "altura": 6.77,
       "fecha": "2026-12-26",
-      "anterior": 6.74,
+      "anterior": 6.75,
       "error": false,
       "historial": {
         "2026-12-21": 6.5,
@@ -309,7 +310,7 @@
         "2026-12-23": 6.67,
         "2026-12-24": 6.71,
         "2026-12-25": 6.74,
-        "2026-12-26": 6.75
+        "2026-12-26": 6.77
       },
       "serie": 21,
       "prov": "Corrientes",
@@ -320,7 +321,7 @@
       "nombre": "Bella Vista",
       "alerta": 6.0,
       "evacuacion": 6.4,
-      "altura": 6.99,
+      "altura": 7.0,
       "fecha": "2026-12-26",
       "anterior": 6.85,
       "error": false,
@@ -334,7 +335,7 @@
         "2026-12-22": 6.56,
         "2026-12-23": 6.73,
         "2026-12-24": 6.85,
-        "2026-12-26": 6.99
+        "2026-12-26": 7.0
       },
       "serie": 22,
       "rio": "Paraná",
@@ -346,7 +347,7 @@
       "nombre": "Goya",
       "alerta": 5.2,
       "evacuacion": 5.7,
-      "altura": 6.43,
+      "altura": 6.45,
       "fecha": "2026-12-26",
       "anterior": 6.11,
       "error": false,
@@ -360,7 +361,7 @@
         "2026-12-22": 5.74,
         "2026-12-23": 5.91,
         "2026-12-24": 6.11,
-        "2026-12-26": 6.43
+        "2026-12-26": 6.45
       },
       "serie": 23,
       "rio": "Paraná",
@@ -372,7 +373,7 @@
       "nombre": "Esquina",
       "alerta": 5.0,
       "evacuacion": 5.4,
-      "altura": 5.6,
+      "altura": 5.67,
       "fecha": "2026-12-26",
       "anterior": 5.39,
       "error": false,
@@ -386,7 +387,7 @@
         "2026-12-22": 5.26,
         "2026-12-23": 5.34,
         "2026-12-24": 5.39,
-        "2026-12-26": 5.6
+        "2026-12-26": 5.67
       },
       "serie": 25,
       "rio": "Paraná",
