@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-27T15:45:53Z",
+  "consultado": "2026-12-27T20:14:36Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -212,9 +212,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.83,
+      "altura": 4.79,
       "fecha": "2026-12-27",
-      "anterior": 4.78,
+      "anterior": 4.83,
       "error": false,
       "historial": {
         "2026-12-18": 4.95,
@@ -226,7 +226,7 @@
         "2026-12-24": 4.8,
         "2026-12-25": 4.84,
         "2026-12-26": 4.83,
-        "2026-12-27": 4.83
+        "2026-12-27": 4.79
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -237,9 +237,9 @@
       "nombre": "Itatí",
       "alerta": 6.8,
       "evacuacion": 7.5,
-      "altura": 8.97,
+      "altura": 8.98,
       "fecha": "2026-12-27",
-      "anterior": 8.94,
+      "anterior": 8.97,
       "error": false,
       "historial": {
         "2026-12-18": 8.4,
@@ -251,7 +251,7 @@
         "2026-12-24": 8.86,
         "2026-12-25": 8.83,
         "2026-12-26": 8.89,
-        "2026-12-27": 8.97
+        "2026-12-27": 8.98
       },
       "serie": 17,
       "prov": "Corrientes",
@@ -262,9 +262,9 @@
       "nombre": "Paso de la Patria",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.8,
+      "altura": 8.81,
       "fecha": "2026-12-27",
-      "anterior": 8.77,
+      "anterior": 8.8,
       "error": false,
       "historial": {
         "2026-12-18": 7.94,
@@ -276,7 +276,7 @@
         "2026-12-24": 8.68,
         "2026-12-25": 8.71,
         "2026-12-26": 8.76,
-        "2026-12-27": 8.8
+        "2026-12-27": 8.81
       },
       "serie": 18,
       "prov": "Corrientes",
@@ -287,9 +287,9 @@
       "nombre": "Corrientes capital",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.25,
+      "altura": 8.26,
       "fecha": "2026-12-27",
-      "anterior": 8.24,
+      "anterior": 8.25,
       "error": false,
       "historial": {
         "2026-12-18": 7.51,
@@ -301,7 +301,7 @@
         "2026-12-24": 8.14,
         "2026-12-25": 8.17,
         "2026-12-26": 8.22,
-        "2026-12-27": 8.25
+        "2026-12-27": 8.26
       },
       "serie": 19,
       "prov": "Corrientes",
@@ -312,9 +312,9 @@
       "nombre": "Empedrado",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 6.78,
+      "altura": 6.8,
       "fecha": "2026-12-27",
-      "anterior": 6.77,
+      "anterior": 6.78,
       "error": false,
       "historial": {
         "2026-12-21": 6.5,
@@ -323,7 +323,7 @@
         "2026-12-24": 6.71,
         "2026-12-25": 6.74,
         "2026-12-26": 6.77,
-        "2026-12-27": 6.78
+        "2026-12-27": 6.8
       },
       "serie": 21,
       "prov": "Corrientes",
