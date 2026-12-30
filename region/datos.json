@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-30T18:03:10Z",
+  "consultado": "2026-12-30T23:32:41Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -193,9 +193,9 @@
       "nombre": "Barranqueras (Resistencia)",
       "alerta": 6.0,
       "evacuacion": 6.5,
-      "altura": 8.1,
+      "altura": 8.11,
       "fecha": "2026-12-30",
-      "anterior": 8.09,
+      "anterior": 8.1,
       "error": false,
       "historial": {
         "2026-12-21": 7.83,
@@ -207,7 +207,7 @@
         "2026-12-27": 8.04,
         "2026-12-28": 8.06,
         "2026-12-29": 8.1,
-        "2026-12-30": 8.1
+        "2026-12-30": 8.11
       },
       "serie": 20,
       "prov": "Chaco",
@@ -218,9 +218,9 @@
       "nombre": "Ituzaingó",
       "alerta": 3.5,
       "evacuacion": 4.0,
-      "altura": 4.32,
+      "altura": 4.3,
       "fecha": "2026-12-30",
-      "anterior": 4.34,
+      "anterior": 4.32,
       "error": false,
       "historial": {
         "2026-12-21": 4.97,
@@ -232,7 +232,7 @@
         "2026-12-27": 4.75,
         "2026-12-28": 4.5,
         "2026-12-29": 4.38,
-        "2026-12-30": 4.32
+        "2026-12-30": 4.3
       },
       "serie": 15,
       "prov": "Corrientes",
@@ -243,9 +243,9 @@
       "nombre": "Itatí",
       "alerta": 6.8,
       "evacuacion": 7.5,
-      "altura": 8.93,
+      "altura": 8.92,
       "fecha": "2026-12-30",
-      "anterior": 8.96,
+      "anterior": 8.93,
       "error": false,
       "historial": {
         "2026-12-21": 8.97,
@@ -257,7 +257,7 @@
         "2026-12-27": 8.98,
         "2026-12-28": 8.99,
         "2026-12-29": 8.99,
-        "2026-12-30": 8.93
+        "2026-12-30": 8.92
       },
       "serie": 17,
       "prov": "Corrientes",
