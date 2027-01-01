@@ -1,5 +1,5 @@
 {
-  "consultado": "2027-01-01T16:41:15Z",
+  "consultado": "2027-01-01T22:29:40Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -109,7 +109,7 @@
       "nombre": "Clorinda (Puerto Pilcomayo)",
       "alerta": 5.35,
       "evacuacion": 6.0,
-      "altura": 9.78,
+      "altura": 9.79,
       "fecha": "2027-01-01",
       "anterior": 9.71,
       "error": false,
@@ -124,7 +124,7 @@
         "2026-12-29": 9.64,
         "2026-12-30": 9.68,
         "2026-12-31": 9.71,
-        "2027-01-01": 9.78
+        "2027-01-01": 9.79
       },
       "serie": 55,
       "rio": "Paraguay",
@@ -188,9 +188,9 @@
       "nombre": "Barranqueras (Resistencia)",
       "alerta": 6.0,
       "evacuacion": 6.5,
-      "altura": 8.02,
+      "altura": 8.0,
       "fecha": "2027-01-01",
-      "anterior": 8.06,
+      "anterior": 8.02,
       "error": false,
       "historial": {
         "2026-12-23": 7.9,
@@ -202,7 +202,7 @@
         "2026-12-29": 8.1,
         "2026-12-30": 8.11,
         "2026-12-31": 8.06,
-        "2027-01-01": 8.02
+        "2027-01-01": 8.0
       },
       "serie": 20,
       "prov": "Chaco",
@@ -238,9 +238,9 @@
       "nombre": "Itatí",
       "alerta": 6.8,
       "evacuacion": 7.5,
-      "altura": 8.75,
+      "altura": 8.68,
       "fecha": "2027-01-01",
-      "anterior": 8.8,
+      "anterior": 8.75,
       "error": false,
       "historial": {
         "2026-12-23": 8.91,
@@ -252,7 +252,7 @@
         "2026-12-29": 8.99,
         "2026-12-30": 8.92,
         "2026-12-31": 8.84,
-        "2027-01-01": 8.75
+        "2027-01-01": 8.68
       },
       "serie": 17,
       "prov": "Corrientes",
@@ -263,9 +263,9 @@
       "nombre": "Paso de la Patria",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.78,
+      "altura": 8.76,
       "fecha": "2027-01-01",
-      "anterior": 8.82,
+      "anterior": 8.78,
       "error": false,
       "historial": {
         "2026-12-23": 8.66,
@@ -277,7 +277,7 @@
         "2026-12-29": 8.86,
         "2026-12-30": 8.85,
         "2026-12-31": 8.82,
-        "2027-01-01": 8.78
+        "2027-01-01": 8.76
       },
       "serie": 18,
       "prov": "Corrientes",
@@ -288,9 +288,9 @@
       "nombre": "Corrientes capital",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.36,
+      "altura": 8.34,
       "fecha": "2027-01-01",
-      "anterior": 8.38,
+      "anterior": 8.36,
       "error": false,
       "historial": {
         "2026-12-23": 8.14,
@@ -302,7 +302,7 @@
         "2026-12-29": 8.32,
         "2026-12-30": 8.38,
         "2026-12-31": 8.37,
-        "2027-01-01": 8.36
+        "2027-01-01": 8.34
       },
       "serie": 19,
       "prov": "Corrientes",
@@ -392,7 +392,7 @@
       "nombre": "Esquina",
       "alerta": 5.0,
       "evacuacion": 5.4,
-      "altura": 6.2,
+      "altura": 6.21,
       "fecha": "2027-01-01",
       "anterior": 6.15,
       "error": false,
@@ -407,7 +407,7 @@
         "2026-12-29": 5.99,
         "2026-12-30": 6.03,
         "2026-12-31": 6.15,
-        "2027-01-01": 6.2
+        "2027-01-01": 6.21
       },
       "serie": 25,
       "rio": "Paraná",
