@@ -1,5 +1,5 @@
 {
-  "consultado": "2027-01-02T02:55:37Z",
+  "consultado": "2027-01-02T10:14:03Z",
   "puertos": [
     {
       "slug": "puerto-iguazu",
@@ -84,7 +84,7 @@
       "altura": 10.17,
       "fecha": "2027-01-01",
       "anterior": 10.18,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-23": 10.13,
         "2026-12-24": 10.23,
@@ -185,7 +185,7 @@
       "altura": 8.0,
       "fecha": "2027-01-01",
       "anterior": 8.02,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-23": 7.9,
         "2026-12-24": 7.91,
@@ -210,7 +210,7 @@
       "altura": 3.6,
       "fecha": "2027-01-01",
       "anterior": 3.8,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-23": 4.75,
         "2026-12-24": 4.8,
@@ -235,7 +235,7 @@
       "altura": 8.68,
       "fecha": "2027-01-01",
       "anterior": 8.75,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-23": 8.91,
         "2026-12-24": 8.86,
@@ -260,7 +260,7 @@
       "altura": 8.76,
       "fecha": "2027-01-01",
       "anterior": 8.78,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-23": 8.66,
         "2026-12-24": 8.68,
@@ -282,12 +282,11 @@
       "nombre": "Corrientes capital",
       "alerta": 6.5,
       "evacuacion": 7.0,
-      "altura": 8.34,
-      "fecha": "2027-01-01",
-      "anterior": 8.36,
+      "altura": 8.32,
+      "fecha": "2027-01-02",
+      "anterior": 8.34,
       "error": false,
       "historial": {
-        "2026-12-23": 8.14,
         "2026-12-24": 8.14,
         "2026-12-25": 8.17,
         "2026-12-26": 8.22,
@@ -296,7 +295,8 @@
         "2026-12-29": 8.32,
         "2026-12-30": 8.38,
         "2026-12-31": 8.37,
-        "2027-01-01": 8.34
+        "2027-01-01": 8.34,
+        "2027-01-02": 8.32
       },
       "serie": 19,
       "prov": "Corrientes",
@@ -310,7 +310,7 @@
       "altura": 6.9,
       "fecha": "2027-01-01",
       "anterior": 6.92,
-      "error": false,
+      "error": true,
       "historial": {
         "2026-12-23": 6.67,
         "2026-12-24": 6.71,
